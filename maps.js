@@ -72,6 +72,9 @@ const MAPS = {
     overview:
       "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
   },
+  rnafusion: {
+    overview: "Where nf-core/rnafusion gets its RNA reads and its fusion references.",
+  },
   rnaseq: {
     overview:
       "Where nf-core/rnaseq gets its reads and its reference, and where its alignments and gene counts go next: variant calling, differential abundance, or back to reads.",
