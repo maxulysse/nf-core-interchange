@@ -673,10 +673,10 @@ const HANDOFFS = [
   {
     f: "scrnaseq",
     t: "scdownstream",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
     via: "<aligner>/mtx_conversions/<sample>/<sample>_filtered_matrix.h5ad into filtered, <sample>_raw_matrix.h5ad into unfiltered",
-    note: "scdownstream (not yet released) reads one h5ad pair per sample; scrnaseq writes no sheet for it. simpleaf, the default aligner, writes only a raw matrix and its CellBender filter (_cellbender_filter_matrix.h5ad). If CellBender already ran, turn off scdownstream's ambient correction to avoid correcting twice.",
+    note: "scdownstream (not yet released) reads one h5ad pair per sample; scrnaseq writes no sheet for it. simpleaf, the default aligner, writes only a raw matrix, its CellBender filter (_cellbender_filter_matrix.h5ad) and QCatch's simpleaf/<sample>/qcatch/<sample>_filtered_quants.h5ad. The h5ad index holds Ensembl gene IDs, so set symbol_col, which reads the index as symbols by default. If CellBender already ran, turn off scdownstream's ambient correction to avoid correcting twice.",
   },
   {
     f: "sequencing run",
