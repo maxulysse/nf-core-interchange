@@ -22,9 +22,10 @@ const STATIONS = {
     gives: "VEP cache, snpEff cache",
   },
   atacseq: {
-    blurb: "ATAC-seq peak calling and QC.",
-    takes: "Samplesheet: sample, fastq_1, fastq_2, replicate",
-    gives: "Peaks, consensus peaks, counts",
+    blurb:
+      "ATAC-seq: QC, trimming, alignment with BWA, Bowtie2, Chromap or STAR, filtering of mitochondrial and duplicate reads, MACS2 peak calling, consensus peaks across samples and HOMER annotation.",
+    takes: "Samplesheet: sample, fastq_1, fastq_2, replicate; --genome or --fasta and --gtf, --read_length",
+    gives: "Filtered BAMs, bigWigs, narrow or broad peaks, consensus peaks with featureCounts, annotations, MultiQC",
   },
   bacass: {
     blurb:
@@ -199,9 +200,18 @@ const STATIONS = {
     gives: "Families, HMMs, alignments, family representatives (_reps.faa)",
   },
   proteinfold: {
-    blurb: "Predicts protein structures with AlphaFold2, ColabFold, ESMFold and others.",
-    takes: "Samplesheet: id, fasta (or sequence); --split_fasta for a multi-FASTA",
-    gives: "Predicted structures, reports",
+    blurb:
+      "Predicts protein structures with AlphaFold2, AlphaFold3, ColabFold, ESMFold, Boltz, HelixFold3, RoseTTAFold2NA and RoseTTAFold-All-Atom, side by side, with an optional Foldseek search.",
+    takes: "Samplesheet: sequence (or id), fasta; --split_fasta for a multi-FASTA; --mode, --db",
+    gives: "Predicted structures (PDB, mmCIF), confidence scores, HTML report and cross-mode comparison",
+  },
+  "proteinfold databases": {
+    ext: true,
+    url: "https://nf-co.re/proteinfold/2.0.0/docs/usage/",
+    blurb:
+      "The model weights and sequence and structure databases each structure predictor reads, from AlphaFold, ColabFold, PDB and others, downloaded from the links in proteinfold's conf/dbs.config.",
+    takes: "",
+    gives: "Model parameters, UniRef, BFD, MGnify, PDB70 and PDB mmCIF, ColabFold environmental databases",
   },
   raredisease: {
     blurb:
@@ -240,6 +250,23 @@ const STATIONS = {
     blurb: "Integrated RNA and DNA analysis for somatic mutation detection, with Mutect2 among its callers.",
     takes: "Samplesheet: patient, sample, status, lane, fastq_1, fastq_2 (or bam, cram, vcf, maf), normal_id",
     gives: "Somatic variants supported by DNA and RNA",
+  },
+  rnafusion: {
+    blurb:
+      "Fusion genes from RNA-seq: STAR-Fusion, Arriba and FusionCatcher calls, merged by fusion-report and checked with FusionInspector, with CTAT-SPLICING, StringTie and QC alongside.",
+    takes:
+      "Samplesheet: sample, strandedness, then fastq_1 and fastq_2, or a STAR bam or cram with junctions and splice_junctions; --genomes_base",
+    gives:
+      "Fusion calls per caller, fusion-report HTML and TSV, FusionInspector results, a fusions VCF, Arriba plots, StringTie GTFs",
+  },
+  "rnafusion references": {
+    ext: true,
+    url: "https://nf-co.re/rnafusion/4.2.0/docs/usage/#download-and-build-references",
+    blurb:
+      "rnafusion's prebuilt GRCh38 references on the nf-core S3 bucket. rnafusion's --references_only mode builds most of them itself, but not the Arriba and FusionCatcher ones.",
+    takes: "",
+    gives:
+      "GENCODE FASTA and GTF, STAR and STAR-Fusion CTAT library, Arriba, FusionCatcher and fusion-report databases, Salmon index, HGNC table",
   },
   rnaseq: {
     blurb: "Bulk RNA-seq: alignment, quantification and extensive QC.",
