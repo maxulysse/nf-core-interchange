@@ -81,6 +81,9 @@ const MAPS = {
     overview: "Where nf-core/sarek gets its input data and resources, and where its results go next.",
     also: ["hlatyping>epitopeprediction"],
   },
+  scdownstream: {
+    overview: "Which pipelines give nf-core/scdownstream the count matrices it integrates, clusters and annotates.",
+  },
   scrnaseq: {
     overview: "Where nf-core/scrnaseq gets its reference, and where its count matrices go next.",
   },
