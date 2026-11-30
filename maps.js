@@ -24,6 +24,10 @@ const MAPS = {
   },
   fetchngs: {
     overview:
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
+  },
+  fetchngs: {
+    overview:
       "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them.",
   },
   mag: {
@@ -42,6 +46,10 @@ const MAPS = {
     overview:
       "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
   },
+  rnaseq: {
+    overview:
+      "Where nf-core/rnaseq gets its reads and its reference, and where its alignments and gene counts go next: variant calling, differential abundance, or back to reads.",
+  },
   rnavar: {
     overview:
       "Where nf-core/rnavar gets its RNA-seq reads or alignments, its reference and annotation caches, and where its variant calls can go next.",
@@ -56,6 +64,10 @@ const MAPS = {
   seqinspector: {
     overview:
       "Where nf-core/seqinspector gets the runs it checks, and which references and databases its QC reads. It hands nothing on: its report decides whether the reads go on to analysis.",
+  },
+  seqinspector: {
+    overview:
+      "Which pipelines hand nf-core/seqinspector reads to check, which references and databases its QC reads, and where the checked reads go next.",
   },
   taxprofiler: {
     overview: "Where nf-core/taxprofiler gets its shotgun reads and databases, and where its profiles go.",
