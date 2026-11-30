@@ -42,12 +42,20 @@ const MAPS = {
   metatdenovo: {
     overview: "Where nf-core/metatdenovo gets its RNA reads, and which pipelines take its assembly and proteins.",
   },
+  oncoanalyser: {
+    overview:
+      "Where nf-core/oncoanalyser gets its alignments, reads and Hartwig reference data, and where its calls go next.",
+  },
   proteinfamilies: {
     overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
   },
   references: {
     overview:
       "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
+  },
+  rnaseq: {
+    overview:
+      "Where nf-core/rnaseq gets its reads and its reference, and where its alignments and gene counts go next: variant calling, differential abundance, or back to reads.",
   },
   rnavar: {
     overview:
@@ -56,6 +64,9 @@ const MAPS = {
   sarek: {
     overview: "Where nf-core/sarek gets its input data and resources, and where its results go next.",
     also: ["hlatyping>epitopeprediction"],
+  },
+  scrnaseq: {
+    overview: "Where nf-core/scrnaseq gets its reference, and where its count matrices go next.",
   },
   seqinspector: {
     overview:
