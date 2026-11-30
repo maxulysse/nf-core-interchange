@@ -8,12 +8,18 @@ const MAPS = {
     overview:
       "Which pipelines' alignments nf-core/bamtofastq turns back into reads, and which pipelines can start again from those reads, to realign against another genome build or with another aligner.",
   },
+  chipseq: {
+    overview: "Where nf-core/chipseq gets its reference, and where its consensus peak counts go next.",
+  },
   createpanelrefs: {
     overview:
       "Where nf-core/createpanelrefs gets its cohort of normal alignments and its reference genome, and which pipelines read the panels and models it builds.",
   },
   createtaxdb: {
     overview: "Where nf-core/createtaxdb gets its reference sequences, and which pipeline reads its databases.",
+  },
+  cutandrun: {
+    overview: "Where nf-core/cutandrun gets its genome and its spike-in genome.",
   },
   demultiplex: {
     overview:
@@ -39,12 +45,23 @@ const MAPS = {
   metatdenovo: {
     overview: "Where nf-core/metatdenovo gets its RNA reads, and which pipelines take its assembly and proteins.",
   },
+  oncoanalyser: {
+    overview:
+      "Where nf-core/oncoanalyser gets its alignments, reads and Hartwig reference data, and where its calls go next.",
+  },
   proteinfamilies: {
     overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
+  },
+  raredisease: {
+    overview: "Where nf-core/raredisease gets its reads, genome and panels, and where its calls go next.",
   },
   references: {
     overview:
       "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
+  },
+  rnaseq: {
+    overview:
+      "Where nf-core/rnaseq gets its reads and its reference, and where its alignments and gene counts go next: variant calling, differential abundance, or back to reads.",
   },
   rnavar: {
     overview:
@@ -53,6 +70,9 @@ const MAPS = {
   sarek: {
     overview: "Where nf-core/sarek gets its input data and resources, and where its results go next.",
     also: ["hlatyping>epitopeprediction"],
+  },
+  scrnaseq: {
+    overview: "Where nf-core/scrnaseq gets its reference, and where its count matrices go next.",
   },
   seqinspector: {
     overview:
