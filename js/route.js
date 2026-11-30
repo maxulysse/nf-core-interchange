@@ -1,4 +1,5 @@
-// Routes a map's handoffs as metro lines: sets each edge's SVG path, e.d. Geometry only, without the DOM;
+// Routes a map's handoffs as metro lines: sets each edge's polyline, e.pts, from e.f to e.t, and its SVG path, e.d.
+// Geometry only, without the DOM;
 // mapModel calls it, so bin/check.js checks the paths too.
 const HEX_R = 72;
 const groupBy = (xs, key) => Object.values(xs.reduce((g, x) => ((g[key(x)] ??= []).push(x), g), {}));
@@ -121,13 +122,13 @@ function routeMap(HUB, S, E) {
   // A hub line is drawn from the middle of its bundle, offset to its own place, so a bundle keeps one spacing.
   function pathFor(e) {
     const [a, b] = [byId[e.f], byId[e.t]];
-    if (!a.hub && !b.hub) return rounded(route([a.x, a.y], [b.x, b.y]));
+    if (!a.hub && !b.hub) return route([a.x, a.y], [b.x, b.y]);
     const s = far(e),
       bundle = hubEdges.filter((h) => far(h) === s),
       mid = bundle.reduce((t, h) => t + h.off, 0) / bundle.length;
     const pts = offset(route(hubPort(e.face, mid), [s.x, s.y]), e.off - mid, e.face);
     pts[0] = hubPort(e.face, e.off);
-    return rounded(e.f === HUB.id ? pts : pts.reverse());
+    return e.f === HUB.id ? pts : pts.reverse();
   }
   function rounded(pts) {
     let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
@@ -151,5 +152,8 @@ function routeMap(HUB, S, E) {
     const [lx, ly] = pts[pts.length - 1];
     return d + ` L${lx.toFixed(1)},${ly.toFixed(1)}`;
   }
-  E.forEach((e) => (e.d = pathFor(e)));
+  E.forEach((e) => {
+    e.pts = pathFor(e);
+    e.d = rounded(e.pts);
+  });
 }
