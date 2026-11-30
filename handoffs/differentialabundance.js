@@ -18,6 +18,15 @@ HANDOFFS.push({
   note: "atacseq only runs DESeq2 for QC (PCA and clustering); differentialabundance tests the contrasts. Drop featureCounts' comment line and Chr to Length columns, and rename the BAM columns to the sample ids. Write --input and --contrasts by hand.",
 });
 HANDOFFS.push({
+  f: "chipseq",
+  t: "differentialabundance",
+  checked: "2026-11-30",
+  st: "conversion",
+  untried: true,
+  via: "<aligner>/merged_library/macs3/<peak_type>/consensus/<antibody>/*.featureCounts.txt into --matrix, with --features_id_col Geneid and no GTF",
+  note: "chipseq only runs DESeq2 for QC (PCA and clustering); differentialabundance tests the contrasts. Drop featureCounts' comment line and Chr to Length columns, and rename the BAM columns to the sample ids. Write --input and --contrasts by hand, and pass no --genome: it sets --gtf. One antibody per run.",
+});
+HANDOFFS.push({
   f: "magmap",
   t: "differentialabundance",
   checked: "2026-11-26",
@@ -25,6 +34,14 @@ HANDOFFS.push({
   untried: true,
   via: "counts per gene or genome into --matrix, with --input and --contrasts",
   src: "sig",
+});
+HANDOFFS.push({
+  f: "rnaseq",
+  t: "differentialabundance",
+  checked: "2026-11-27",
+  st: "native",
+  via: "star_salmon/salmon.merged.gene_counts.tsv into --matrix, salmon.merged.gene_lengths.tsv into --feature_length_matrix, the same GTF into --gtf",
+  note: "The documented route into differentialabundance: raw counts only with the gene lengths beside them, else gene_counts_length_scaled.tsv. Add the condition columns to rnaseq's samplesheet for --input and write --contrasts. Avoid the iGenomes GRCh38 GTF, which keys genes by symbol.",
 });
 HANDOFFS.push({
   f: "taxprofiler",
