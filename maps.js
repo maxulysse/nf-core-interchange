@@ -49,6 +49,9 @@ const MAPS = {
   proteinfamilies: {
     overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
   },
+  raredisease: {
+    overview: "Where nf-core/raredisease gets its reads, genome and panels, and where its calls go next.",
+  },
   references: {
     overview:
       "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
