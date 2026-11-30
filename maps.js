@@ -28,6 +28,13 @@ const MAPS = {
   detaxizer: {
     overview: "Where nf-core/detaxizer gets its reads, and which pipelines read the filtered reads back.",
   },
+  eager: {
+    overview: "Where nf-core/eager gets its reference and screening databases, and where its unmapped reads go next.",
+  },
+  fetchngs: {
+    overview:
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
+  },
   fetchngs: {
     overview:
       "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
