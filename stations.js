@@ -32,6 +32,13 @@ const STATIONS = {
     takes: "Samplesheet: sample_id, mapped, index, file_type (bam or cram); FASTA and fai for CRAM",
     gives: "reads/<sample>_{1,2}.merged.fastq.gz, FastQC and samtools stats",
   },
+  chipseq: {
+    blurb:
+      "ChIP-seq: QC, trimming, alignment with BWA, Bowtie2, Chromap or STAR, filtering, MACS3 peak calling, consensus peaks across samples and HOMER annotation.",
+    takes:
+      "Samplesheet: sample, fastq_1, fastq_2, replicate, antibody, control, control_replicate; --genome or --fasta and --gtf, --read_length",
+    gives: "Filtered BAMs, bigWigs, narrow or broad peaks, consensus peaks with featureCounts, annotations, MultiQC",
+  },
   createpanelrefs: {
     blurb:
       "Builds panels of normals and cohort models from many normal samples, one tool per --tools entry: mutect2 (somatic PON), cnvkit (copy-number reference), germlinecnvcaller (GATK gCNV ploidy and CNV models) and gens (read-count PON, short or long reads).",
@@ -85,6 +92,14 @@ const STATIONS = {
     takes: "Samplesheet: sample, fasta (protein, gbk, gff optional)",
     gives: "AMP, ARG and BGC calls, summary tables",
   },
+  "Hartwig reference data": {
+    ext: true,
+    url: "https://nf-co.re/oncoanalyser/3.0.0/docs/usage/#reference-data",
+    blurb:
+      "Hartwig Medical Foundation's GRCh37 and GRCh38 genomes with their indices, and the WiGiTS resource files that oncoanalyser's tools read.",
+    takes: "",
+    gives: "Genome FASTA, BWA-MEM2 and STAR indices, WiGiTS resources (panels, ensembl cache, PON, known fusions)",
+  },
   hlatyping: {
     blurb:
       "Types HLA alleles from DNA or RNA reads with OptiType (class I), and with HLA-HD (class II) when installed.",
@@ -132,6 +147,13 @@ const STATIONS = {
     takes:
       "Samplesheet: sample, fastq_1, fastq_2, genome; --fasta, --fasta_index, --bismark_index, --bwameth_index, --bwamem_index",
     gives: "Aligned BAMs, methylation calls, QC",
+  },
+  oncoanalyser: {
+    blurb:
+      "Hartwig's WiGiTS cancer genome and transcriptome analysis for tumor/normal, tumor-only or panel data: small variants, SVs, copy number, purity, HLA, neoepitopes, signatures and a report.",
+    takes:
+      "Samplesheet: group_id, subject_id, sample_id, sample_type, sequence_type, filetype (fastq, bam, cram, bam_redux, redux_dir), info, filepath; --mode, --genome",
+    gives: "REDUX BAMs, SAGE, PURPLE, LINX and ESVEE calls, LILAC HLA types, NEO neoepitopes, ORANGE report",
   },
   phageannotator: {
     blurb: "Identifies and annotates phage sequences in assembled contigs. No release yet.",
@@ -213,6 +235,19 @@ const STATIONS = {
       "Germline and somatic variant calling from WGS, WES and panels: alignment, preprocessing, 20+ callers, VEP and snpEff annotation. Restart any step with --step and the CSVs in {outdir}/preprocessing/csv.",
     takes: "Samplesheet: patient, sex, status, sample, lane, fastq_1, fastq_2 (or spring, bam, cram, vcf)",
     gives: "BAM/CRAM, VCFs per caller, annotated VCFs, MultiQC report, restart CSVs",
+  },
+  scdownstream: {
+    blurb:
+      "Downstream single-cell analysis: QC, ambient RNA correction, doublet detection, integration, clustering and annotation.",
+    takes:
+      "Samplesheet: sample, filtered and/or unfiltered (h5ad, h5, rds or csv), plus optional per-sample QC columns",
+    gives: "Integrated h5ad (rds with --tords), clusters, cell-type labels, QC report",
+  },
+  scrnaseq: {
+    blurb:
+      "Single-cell RNA-seq: barcode and UMI processing and quantification with simpleaf, STARsolo, kallisto/bustools or Cell Ranger, with optional CellBender filtering.",
+    takes: "Samplesheet: sample, fastq_1 (barcode read), fastq_2 (cDNA read), expected_cells; --protocol, --aligner",
+    gives: "Count matrices as mtx, h5ad and rds (raw, filtered, CellBender-filtered), QC",
   },
   "sequencing run": {
     ext: true,
