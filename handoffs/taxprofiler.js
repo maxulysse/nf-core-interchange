@@ -35,6 +35,16 @@ HANDOFFS.push({
   src: "sig",
 });
 HANDOFFS.push({
+  f: "eager",
+  t: "taxprofiler",
+  checked: "2026-11-27",
+  st: "conversion",
+  nosheet: true,
+  untried: true,
+  via: "--run_bam_filtering --bam_unmapped_type fastq: samtools/filter/<library>.unmapped.fastq.gz into fastq_1, with instrument_platform ILLUMINA",
+  note: "Profiles the off-target reads with several classifiers, beyond eager's own single Kraken2 or MALT screen. Merged aDNA reads are single-end: leave fastq_2 empty.",
+});
+HANDOFFS.push({
   f: "fetchngs",
   t: "taxprofiler",
   checked: "2026-11-26",
