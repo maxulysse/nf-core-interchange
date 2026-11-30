@@ -16,7 +16,7 @@ const MAPS = {
   },
   fetchngs: {
     overview:
-      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline. Each line is a handoff between two pipelines.",
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them. Each line is a handoff between two pipelines.",
   },
   references: {
     overview:
@@ -56,7 +56,7 @@ const MAPS = {
   },
   seqinspector: {
     overview:
-      "Where nf-core/seqinspector gets the runs it checks, which references and databases its QC reads, and which analyses go on once its report passes. Each line is a handoff between two pipelines.",
+      "Where nf-core/seqinspector gets the runs it checks, and which references and databases its QC reads. It hands nothing on: its report decides whether the reads go on to analysis. Each line is a handoff between two pipelines.",
   },
   demultiplex: {
     overview:

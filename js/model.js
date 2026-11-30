@@ -45,30 +45,27 @@ const RING = { in: PREFER.in, res: PREFER.res, out: ["t", "r", "b", "l"] };
 // How many stations of each role go on each side. Inputs fan in from the left, resources from the top, outputs fan
 // out to the right; once outputs would fill the right they share it evenly with the bottom, the top (when no
 // resource uses it, or when both are full) and the left (when no input uses it). A busy map moves its resources to
-// the left with the inputs and lets each side fill to `max` and eight lines, the most the longest hub face holds. A
-// stop's fan takes the middle of the left, leaving room for two more inputs above and below it.
-function assign(roles, lines, stop) {
-  const busy = roles.out.length >= BUSY_OUTS && !stop;
+// the left with the inputs and lets each side fill to `max` and eight lines, the most the longest hub face holds.
+function assign(roles, lines) {
+  const busy = roles.out.length >= BUSY_OUTS;
   const prefer = busy ? { ...PREFER, res: ["l", "t", "r", "b"] } : PREFER;
   const limit = (k) => (busy ? { n: SIDE[k].max, lines: 8 } : SIDE[k]);
   const outLines = roles.out.reduce((n, id) => n + lines(id), 0);
   const share =
     outLines >= SIDE.r.lines || roles.out.length >= SIDE.r.n
-      ? ["r", "b", ...(!roles.res.length || busy ? ["t"] : []), ...(!roles.in.length && !stop ? ["l"] : [])]
+      ? ["r", "b", ...(!roles.res.length || busy ? ["t"] : []), ...(!roles.in.length ? ["l"] : [])]
       : [];
   const count = { t: 0, r: 0, b: 0, l: 0 },
     used = { t: 0, r: 0, b: 0, l: 0 },
     per = { in: { ...count }, res: { ...count }, out: { ...count } };
-  if (stop) [count.l, used.l] = [SIDE.l.n - 2, SIDE.l.lines - 2];
-  // When every side is full, each takes up to `max`; a stop's left still holds only the two beside the stop.
-  const most = (k) => (stop && k === "l" ? SIDE.l.n : SIDE[k].max);
+  // When every side is full, each takes up to `max`.
   // Outputs keep off a left side that already holds stations.
   const pick = (role, w) => {
     const order = prefer[role].filter((k) => !(role === "out" && k === "l" && count.l));
     const open = order.filter((k) => count[k] < limit(k).n && used[k] + w <= limit(k).lines);
     const shared = role === "out" && open.filter((k) => share.includes(k)).sort((a, b) => used[a] - used[b])[0];
     const roomiest = order
-      .filter((k) => count[k] < most(k))
+      .filter((k) => count[k] < SIDE[k].max)
       .sort((a, b) => used[a] / SIDE[a].lines - used[b] / SIDE[b].lines)[0];
     return shared || open[0] || roomiest;
   };
@@ -82,20 +79,16 @@ function assign(roles, lines, stop) {
   return per;
 }
 
-// Places the stations around the hub, each role in field order. A stop between sources and the hub (seqinspector)
-// sits left of the hub, level with it, with its sources fanned out beyond it.
-function layout(M, E, stop) {
-  const feeders = stop ? E.filter((e) => e.t === stop && e.f !== M.id).map((e) => e.f) : [];
-  const ids = [...new Set(E.flatMap((e) => [e.f, e.t]))].filter(
-    (id) => id !== M.id && id !== stop && !feeders.includes(id),
-  );
+// Places the stations around the hub, each role in field order.
+function layout(M, E) {
+  const ids = [...new Set(E.flatMap((e) => [e.f, e.t]))].filter((id) => id !== M.id);
   const into = (id, res) => E.some((e) => e.f === id && e.t === M.id && !!e.res === res);
   const lines = (id) => E.filter((e) => [e.f, e.t].includes(id) && [e.f, e.t].includes(M.id)).length;
   const ins = ids.filter((id) => into(id, false)).sort(byField),
     res = ids.filter((id) => !ins.includes(id) && into(id, true)).sort(byField),
     outs = ids.filter((id) => !ins.includes(id) && !res.includes(id)).sort(byField);
   const roles = { in: ins, res, out: outs };
-  const per = assign(roles, lines, stop);
+  const per = assign(roles, lines);
 
   // Each role's sorted list, cut along its ring of sides, then each side read left to right or top to bottom;
   // outputs on the bottom and left run back, clockwise.
@@ -108,13 +101,18 @@ function layout(M, E, stop) {
     left = [...side.l.res, ...side.l.in, ...side.l.out.reverse()];
 
   // Offsets from the middle of a side, `step` apart; two stations sit `pair` apart. On a side column the one
-  // station with more hub lines than any other sits level with the hub, so its bundle runs straight.
+  // station with more hub lines than any other sits level with the hub, so its bundle runs straight, and the
+  // others fan out above and below it, in order.
   const place = (list, step, pair, centre = false) => {
     const m = list.length,
       w = list.map(lines),
       k = w.indexOf(Math.max(...w));
-    if (centre && m > 1 && w[k] > 1 && w.filter((n) => n === w[k]).length === 1)
-      return list.map((_, i) => (i - k) * step);
+    if (centre && m > 1 && w[k] > 1 && w.filter((n) => n === w[k]).length === 1) {
+      const rest = list.filter((_, i) => i !== k),
+        up = Math.floor(rest.length / 2),
+        order = [...rest.slice(0, up), list[k], ...rest.slice(up)];
+      return list.map((id) => (order.indexOf(id) - up) * step);
+    }
     return list.map((_, i) => (i - (m - 1) / 2) * (m === 2 ? pair : step));
   };
   // A row of up to three stays within reach of the hub's top or bottom face, so its lines arrive vertically; a row
@@ -126,23 +124,14 @@ function layout(M, E, stop) {
   const at = {};
   const set = (list, offs, xy) => list.forEach((id, i) => (at[id] = xy(offs[i])));
   const [tr, br] = [row(top.length), row(bottom.length)];
-  // Labels run away from stations above and right of the hub ("start"), and up to the others and the stop ("end").
+  // Labels run away from stations above and right of the hub ("start"), and up to the others ("end").
   set(top, place(top, tr.step, ROW_PAIR), (d) => ({ x: CENTRE.x + d, y: CENTRE.y - ROW - tr.out, anchor: "start" }));
   set(bottom, place(bottom, br.step, ROW_PAIR), (d) => ({
     x: CENTRE.x + d,
     y: CENTRE.y + ROW + br.out,
     anchor: "end",
   }));
-  const onLeft = (d) => ({ x: CENTRE.x - COL, y: CENTRE.y + d, anchor: "end" });
-  if (stop) {
-    // The stop sits level with the hub, so source, stop and hub run as one straight line; the other inputs sit
-    // above and below it, far enough out that the stop's label clears their lines.
-    const wide = 200;
-    set(left, [-wide, wide], onLeft);
-    at[stop] = { x: CENTRE.x - 200, y: CENTRE.y, anchor: "end", tag: "optional" };
-    const fan = feeders.length > 1 ? Math.min(100, 520 / (feeders.length - 1)) : 0;
-    set(feeders, place(feeders, fan, 200), onLeft);
-  } else set(left, place(left, column, COL_PAIR, true), onLeft);
+  set(left, place(left, column, COL_PAIR, true), (d) => ({ x: CENTRE.x - COL, y: CENTRE.y + d, anchor: "end" }));
   set(right, place(right, column, COL_PAIR, true), (d) => ({ x: CENTRE.x + COL, y: CENTRE.y + d, anchor: "start" }));
   return at;
 }
@@ -214,33 +203,34 @@ function viewBox(S, F) {
   return [x0, y0, x1 - x0, y1 - y0];
 }
 
+// A terminus's bar: across the ends of its lines, square to the way they come in, MARK_R past the outer ones.
+function terminusBar(s, E) {
+  const ends = E.filter((e) => e.f === s.id || e.t === s.id).map((e) =>
+      e.t === s.id ? e.pts.slice(-2).reverse() : e.pts.slice(0, 2),
+    ),
+    [[x, y], [px, py]] = ends[0],
+    l = Math.hypot(x - px, y - py),
+    [nx, ny] = [(py - y) / l, (x - px) / l],
+    across = ends.map(([[ex, ey]]) => (ex - s.x) * nx + (ey - s.y) * ny);
+  return [Math.min(...across) - MARK_R, Math.max(...across) + MARK_R].map((d) => [s.x + nx * d, s.y + ny * d]);
+}
+
 // What a map draws, without the DOM: its stations with their text from stations.js, and the handoffs from
 // handoffs.js that it draws, each coloured and routed. renderMap draws it and bin/check.js checks it.
 function mapModel(M) {
-  const also = new Set(M.also),
-    skip = new Set();
-  let stop;
+  const also = new Set(M.also);
   const pair = (h) => `${h.f}>${h.t}`;
-  // A source that a station intercepts reaches the hub through it: source -> station -> hub.
-  const has = (f, t) => HANDOFFS.some((h) => h.f === f && h.t === t);
-  for (const [id, s] of Object.entries(STATIONS))
-    for (const src of s.intercepts ?? [])
-      if (has(id, M.id) && has(src, M.id) && has(src, id)) {
-        skip.add(`${src}>${M.id}`);
-        also.add(`${src}>${id}`);
-        stop = id;
-      }
-  const drawn = (h) => !skip.has(pair(h)) && (h.f === M.id || h.t === M.id || also.has(pair(h)));
+  const drawn = (h) => h.f === M.id || h.t === M.id || also.has(pair(h));
   // Copies, so rendering twice never stacks state on the shared data.
   const E = HANDOFFS.filter(drawn).map((h) => ({ ...h, handoff: h }));
   const HUB = { id: M.id, ...STATIONS[M.id], ...CENTRE, hub: true };
-  const S = [HUB, ...Object.entries(layout(M, E, stop)).map(([id, at]) => ({ id, ...STATIONS[id], ...at }))];
+  const S = [HUB, ...Object.entries(layout(M, E)).map(([id, at]) => ({ id, ...STATIONS[id], ...at }))];
   // Colour by direction: into the hub is input (or a resource), out of it is results. A handoff between two
   // other stations takes the colour of the hub line at its target, or at its source.
   E.forEach((e) => (e.line = e.t === M.id ? (e.res ? "res" : "reads") : e.f === M.id ? "out" : null));
   const hubLine = (id) => E.find((h) => h.line && (h.f === id || h.t === id))?.line;
   E.forEach((e) => (e.line ??= e.res ? "res" : (hubLine(e.t) ?? hubLine(e.f))));
-  // Which half of the animation loop a ball runs: 1 or 2 on a two-leg route through a station (source, stop, hub or
+  // Which half of the animation loop a ball runs: 1 or 2 on a two-leg route through a station (source, station, hub or
   // hub, station, target), 0 (the whole loop) otherwise.
   const via = E.filter((e) => e.f !== M.id && e.t !== M.id);
   const legOf = (e) => {
@@ -250,6 +240,7 @@ function mapModel(M) {
   };
   E.forEach((e) => (e.leg = legOf(e)));
   routeMap(HUB, S, E);
+  S.filter((s) => s.terminus && !s.hub).forEach((s) => (s.bar = terminusBar(s, E)));
   const days = E.map((e) => e.checked).sort();
   return { HUB, S, E, checked: [days[0], days.at(-1)] };
 }
