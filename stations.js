@@ -1,5 +1,6 @@
 // Every station drawn on a map: what it is, what it takes and what it gives. Releases come from catalogue.js;
-// url is only for resources; a pipeline station links to nf-co.re/<id>.
+// url is only for resources; a pipeline station links to nf-co.re/<id>. terminus marks a station that hands nothing
+// on: its lines end in a bar across them, not a circle.
 const STATIONS = {
   "ENA / SRA": {
     ext: true,
@@ -213,6 +214,7 @@ const STATIONS = {
     gives: "Run folder (or tar.gz), SampleSheet.csv",
   },
   seqinspector: {
+    terminus: true,
     blurb:
       "QC gate for reads before analysis, wherever they come from (demultiplex, fetchngs, bamtofastq, readsimulator): reports on each sequencing run and its FASTQ, per run and per group, so you decide whether to go on. It hands nothing on, and 1.1.2 only stops itself on a lint failure (--continue_with_lint_fail false). Bundles: illumina, ont, fastq, bam, minimal.",
     takes: "Samplesheet: sample, fastq_1, fastq_2, rundir, tags",

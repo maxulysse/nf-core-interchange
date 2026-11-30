@@ -16,7 +16,7 @@ const MAPS = {
   },
   fetchngs: {
     overview:
-      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, with seqinspector as the QC gate before them. Each line is a handoff between two pipelines.",
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them. Each line is a handoff between two pipelines.",
   },
   references: {
     overview:

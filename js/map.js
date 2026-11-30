@@ -132,7 +132,28 @@ function renderMap(M, from, animate = !reduced) {
       ? el("polygon", { points: hexPoints(s.x, s.y, HEX_R) })
       : s.ext
         ? el("rect", { x: s.x - 9, y: s.y - 9, width: 18, height: 18, class: "mark" })
-        : el("circle", { cx: s.x, cy: s.y, r: MARK_R, class: "mark" });
+        : s.terminus
+          ? bar(s)
+          : el("circle", { cx: s.x, cy: s.y, r: MARK_R, class: "mark" });
+  // A terminus's bar runs across the ends of its lines, square to the way they come in, MARK_R past the outer ones.
+  function bar(s) {
+    const ends = E.filter((e) => e.f === s.id || e.t === s.id).map((e) => {
+      const L = e.node.getTotalLength(),
+        [a, b] = (e.t === s.id ? [L, L - 1] : [0, 1]).map((l) => e.node.getPointAtLength(l));
+      return { x: a.x, y: a.y, dx: a.x - b.x, dy: a.y - b.y };
+    });
+    const l = Math.hypot(ends[0].dx, ends[0].dy),
+      [nx, ny] = [-ends[0].dy / l, ends[0].dx / l],
+      across = ends.map((p) => (p.x - s.x) * nx + (p.y - s.y) * ny),
+      [lo, hi] = [Math.min(...across) - MARK_R, Math.max(...across) + MARK_R];
+    return el("line", {
+      x1: s.x + nx * lo,
+      y1: s.y + ny * lo,
+      x2: s.x + nx * hi,
+      y2: s.y + ny * hi,
+      class: "mark end",
+    });
+  }
   // A release sits centred under its name, which only the browser can measure: again once the fonts have loaded.
   const releases = [];
   const centre = () =>

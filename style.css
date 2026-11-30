@@ -150,6 +150,10 @@ code,
   stroke-width: 4px;
   stroke-linejoin: round;
 }
+.mark.end {
+  stroke-width: 6;
+  stroke-linecap: round;
+}
 .stn:hover .mark,
 .stn:focus-visible .mark,
 .stn.sel .mark {
