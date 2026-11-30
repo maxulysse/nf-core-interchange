@@ -29,6 +29,10 @@ const MAPS = {
     overview:
       "Where nf-core/rnavar gets its RNA-seq reads or alignments, its reference and annotation caches, and where its variant calls can go next.",
   },
+  fetchngs: {
+    overview:
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them.",
+  },
   detaxizer: {
     overview: "Where nf-core/detaxizer gets its reads, and which pipelines read the filtered reads back.",
   },
@@ -60,6 +64,10 @@ const MAPS = {
   demultiplex: {
     overview:
       "Where nf-core/demultiplex gets its sequencing runs, and which pipelines start from the samplesheets it writes for them.",
+  },
+  seqinspector: {
+    overview:
+      "Where nf-core/seqinspector gets the runs it checks, and which references and databases its QC reads. It hands nothing on: its report decides whether the reads go on to analysis.",
   },
   proteinfamilies: {
     overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
