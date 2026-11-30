@@ -375,11 +375,11 @@ const HANDOFFS = [
   {
     f: "Hartwig reference data",
     t: "oncoanalyser",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "native",
     via: "--genome GRCh38_hmf (or GRCh37_hmf); --mode prepare_reference --ref_data_types to stage it once",
-    note: "The Hartwig genome, its indices and the WiGiTS resource files, downloaded per run by default. Stage them once with prepare_reference and point a config at <outdir>/reference_data. A custom genome works, but Hartwig's is strongly recommended.",
+    note: "The Hartwig genome, its indices and the WiGiTS resource files, downloaded per run by default. Stage them once with prepare_reference and point a config at <outdir>/reference_data/3.0.0. A custom genome works, but Hartwig's is strongly recommended.",
   },
   {
     f: "hlatyping",
@@ -490,10 +490,10 @@ const HANDOFFS = [
   {
     f: "oncoanalyser",
     t: "epitopeprediction",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
-    via: "sage/somatic/<tumor>.sage.somatic.vcf.gz into filename, LILAC alleles from lilac/<tumor>.lilac.tsv into alleles, purple/<tumor>.purple.germline.vcf.gz into germline_vcf",
-    note: "oncoanalyser already scores class I neoepitopes with NEO; this adds class II, pVACtools and other predictors. Give the SAGE calls, not PURPLE's annotated VCF, and set tumor_sample, since SAGE writes tumor and normal columns. Not yet run.",
+    via: "<group_id>/sage/somatic/<tumor>.sage.somatic.vcf.gz into filename, LILAC alleles from <group_id>/lilac/<tumor>.lilac.tsv into alleles, <group_id>/purple/<tumor>.purple.germline.vcf.gz into germline_vcf",
+    note: "oncoanalyser already scores class I neoepitopes with NEO; this adds pVACtools and other predictors, and class II with alleles typed elsewhere (LILAC is class I only). Give the SAGE calls, not PURPLE's annotated VCF, and set tumor_sample, since SAGE writes tumor and normal columns. Not yet run.",
   },
   {
     f: "proteinfamilies",
@@ -674,10 +674,10 @@ const HANDOFFS = [
   {
     f: "sarek",
     t: "oncoanalyser",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
     via: "--save_output_as_bam: preprocessing/markduplicates/<sample>/<sample>.md.bam{,.bai} into filetype bam, with group_id, subject_id, sample_id, sample_type, sequence_type dna",
-    note: "Only for CRAMs aligned to the Hartwig genome: run sarek with oncoanalyser's GRCh38_hmf FASTA and BWA-MEM2 index. sarek already soft-clips supplementary reads (-Y). Ask for BAM: oncoanalyser wants CRAM 3.0 with NM tags stored, which sarek's CRAMs don't promise. With GATK.GRCh38, the HLA ALT contigs break LILAC: go through bamtofastq instead.",
+    note: "Only for runs aligned to the Hartwig genome: run sarek with --aligner bwa-mem2 and oncoanalyser's GRCh38_hmf FASTA and BWA-MEM2 index. sarek already soft-clips supplementary reads (-Y). Ask for BAM: oncoanalyser wants CRAMs with the reference embedded and NM tags stored, which sarek's lack. With GATK.GRCh38, the HLA ALT contigs break LILAC: go through bamtofastq instead.",
   },
   {
     f: "sarek",

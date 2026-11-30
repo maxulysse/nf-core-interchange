@@ -137,7 +137,7 @@ const STATIONS = {
     blurb:
       "Hartwig's WiGiTS cancer genome and transcriptome analysis for tumor/normal, tumor-only or panel data: small variants, SVs, copy number, purity, HLA, neoepitopes, signatures and a report.",
     takes:
-      "Samplesheet: group_id, subject_id, sample_id, sample_type, sequence_type, filetype (fastq, bam, cram, redux), info, filepath; --mode, --genome",
+      "Samplesheet: group_id, subject_id, sample_id, sample_type, sequence_type, filetype (fastq, bam, cram, bam_redux, redux_dir), info, filepath; --mode, --genome",
     gives: "REDUX BAMs, SAGE, PURPLE, LINX and ESVEE calls, LILAC HLA types, NEO neoepitopes, ORANGE report",
   },
   phageannotator: {
