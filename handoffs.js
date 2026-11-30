@@ -53,11 +53,11 @@ const HANDOFFS = [
   {
     f: "AWS iGenomes",
     t: "methylseq",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "native",
     via: "--genome, --igenomes_base",
-    note: "Gives the FASTA and a prebuilt Bismark index for every build. bwa-meth indices exist only for GRCh37 and GRCh38, and the BWA-MEM2 index only for CHM13; elsewhere methylseq indexes the FASTA itself.",
+    note: "Gives the FASTA, fai, BWA index and a prebuilt Bismark index for every build but CHM13. bwa-meth indices exist only for GRCh37 and GRCh38, the Bismark HISAT2 index only for GRCh38; elsewhere methylseq indexes the FASTA itself.",
   },
   {
     f: "AWS iGenomes",
