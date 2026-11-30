@@ -26,11 +26,24 @@ const STATIONS = {
     takes: "Samplesheet: sample, fastq_1, fastq_2, replicate",
     gives: "Peaks, consensus peaks, counts",
   },
+  bacass: {
+    blurb:
+      "Bacterial genome assembly from short, long or hybrid reads, with QC, polishing, contamination checks and Prokka, Bakta or DFAST annotation.",
+    takes: "Samplesheet: ID, R1, R2, LongFastQ, Fast5, GenomeSize; --assembly_type, --assembler",
+    gives: "Assemblies, polished consensus, QUAST and BUSCO reports, annotations (GFF, GenBank, proteins)",
+  },
   bamtofastq: {
     blurb:
       "Converts aligned BAM or CRAM back to FASTQ, with QC before and after. Mapped and unmapped reads are both kept, and --chr limits it to some chromosomes or regions.",
     takes: "Samplesheet: sample_id, mapped, index, file_type (bam or cram); FASTA and fai for CRAM",
     gives: "reads/<sample>_{1,2}.merged.fastq.gz, FastQC and samtools stats",
+  },
+  chipseq: {
+    blurb:
+      "ChIP-seq: QC, trimming, alignment with BWA, Bowtie2, Chromap or STAR, filtering, MACS3 peak calling, consensus peaks across samples and HOMER annotation.",
+    takes:
+      "Samplesheet: sample, fastq_1, fastq_2, replicate, antibody, control, control_replicate; --genome or --fasta and --gtf, --read_length",
+    gives: "Filtered BAMs, bigWigs, narrow or broad peaks, consensus peaks with featureCounts, annotations, MultiQC",
   },
   createpanelrefs: {
     blurb:
@@ -43,6 +56,14 @@ const STATIONS = {
     blurb: "Builds databases for several taxonomic classifiers at once from one set of reference sequences.",
     takes: "Samplesheet: id, taxid, fasta_dna and/or fasta_aa; --dbname; one --build_TOOL flag per database",
     gives: "One database per classifier",
+  },
+  cutandrun: {
+    blurb:
+      "CUT&RUN, CUT&Tag and TIPseq: QC, trimming, Bowtie2 alignment to the target and spike-in genomes, duplicate handling, spike-in or read-count normalisation, SEACR or MACS2 peak calling, consensus peaks and fragment-based QC.",
+    takes:
+      "Samplesheet: group, replicate, fastq_1, fastq_2, control (paired-end only); --genome or --fasta, --gtf, --bowtie2",
+    gives:
+      "Filtered BAMs, bedGraphs and bigWigs, peaks and consensus peaks, heatmaps, FRiP and fingerprint QC, MultiQC",
   },
   demultiplex: {
     blurb: "Demultiplexes raw sequencer output into per-sample FASTQ.",
@@ -84,6 +105,14 @@ const STATIONS = {
     blurb: "Screens contigs for antimicrobial peptides, resistance genes and biosynthetic gene clusters.",
     takes: "Samplesheet: sample, fasta (protein, gbk, gff optional)",
     gives: "AMP, ARG and BGC calls, summary tables",
+  },
+  "Hartwig reference data": {
+    ext: true,
+    url: "https://nf-co.re/oncoanalyser/3.0.0/docs/usage/#reference-data",
+    blurb:
+      "Hartwig Medical Foundation's GRCh37 and GRCh38 genomes with their indices, and the WiGiTS resource files that oncoanalyser's tools read.",
+    takes: "",
+    gives: "Genome FASTA, BWA-MEM2 and STAR indices, WiGiTS resources (panels, ensembl cache, PON, known fusions)",
   },
   hlatyping: {
     blurb:
@@ -132,6 +161,13 @@ const STATIONS = {
     takes:
       "Samplesheet: sample, fastq_1, fastq_2, genome; --fasta, --fasta_index, --bismark_index, --bwameth_index, --bwamem_index",
     gives: "Aligned BAMs, methylation calls, QC",
+  },
+  oncoanalyser: {
+    blurb:
+      "Hartwig's WiGiTS cancer genome and transcriptome analysis for tumor/normal, tumor-only or panel data: small variants, SVs, copy number, purity, HLA, neoepitopes, signatures and a report.",
+    takes:
+      "Samplesheet: group_id, subject_id, sample_id, sample_type, sequence_type, filetype (fastq, bam, cram, bam_redux, redux_dir), info, filepath; --mode, --genome",
+    gives: "REDUX BAMs, SAGE, PURPLE, LINX and ESVEE calls, LILAC HLA types, NEO neoepitopes, ORANGE report",
   },
   phageannotator: {
     blurb: "Identifies and annotates phage sequences in assembled contigs. No release yet.",
@@ -214,6 +250,19 @@ const STATIONS = {
     takes: "Samplesheet: patient, sex, status, sample, lane, fastq_1, fastq_2 (or spring, bam, cram, vcf)",
     gives: "BAM/CRAM, VCFs per caller, annotated VCFs, MultiQC report, restart CSVs",
   },
+  scdownstream: {
+    blurb:
+      "Downstream single-cell analysis: QC, ambient RNA correction, doublet detection, integration, clustering and annotation.",
+    takes:
+      "Samplesheet: sample, filtered and/or unfiltered (h5ad, h5, rds or csv), plus optional per-sample QC columns",
+    gives: "Integrated h5ad (rds with --tords), clusters, cell-type labels, QC report",
+  },
+  scrnaseq: {
+    blurb:
+      "Single-cell RNA-seq: barcode and UMI processing and quantification with simpleaf, STARsolo, kallisto/bustools or Cell Ranger, with optional CellBender filtering.",
+    takes: "Samplesheet: sample, fastq_1 (barcode read), fastq_2 (cDNA read), expected_cells; --protocol, --aligner",
+    gives: "Count matrices as mtx, h5ad and rds (raw, filtered, CellBender-filtered), QC",
+  },
   "sequencing run": {
     ext: true,
     url: "https://nf-co.re/demultiplex/1.8.0/docs/usage/",
@@ -264,8 +313,19 @@ const STATIONS = {
     gives: "Viral contigs, consensus genomes, variants",
   },
   viralrecon: {
-    blurb: "Assembly and intrahost and low-frequency variant calling for viral samples.",
-    takes: "Samplesheet: sample, fastq_1, fastq_2 (or barcode for Nanopore)",
-    gives: "Consensus genomes, variants",
+    blurb:
+      "Viral genomes from Illumina amplicon or shotgun reads, or Nanopore ARTIC amplicons: QC, alignment, intrahost and low-frequency variant calling, consensus genomes, de novo assembly (Illumina only), and Pangolin and Nextclade lineages for SARS-CoV-2.",
+    takes:
+      "Samplesheet: sample, fastq_1, fastq_2 (or barcode for Nanopore); --platform, --protocol, --genome or --fasta and --gff, --primer_set",
+    gives: "Variant VCFs and a long table, consensus FASTA, assemblies, lineages and clades, MultiQC",
+  },
+  "viralrecon genomes": {
+    ext: true,
+    url: "https://github.com/nf-core/configs/blob/master/conf/pipeline/viralrecon/genomes.config",
+    blurb:
+      "The genomes config viralrecon loads from nf-core/configs: viral references with their annotation and amplicon primer sets, updated apart from the pipeline.",
+    takes: "",
+    gives:
+      "Reference FASTA and GFF for SARS-CoV-2, mpox, HIV-1, CCHFV and enterovirus; SARS-CoV-2 primer BEDs; Nextclade datasets and Freyja database names",
   },
 };
