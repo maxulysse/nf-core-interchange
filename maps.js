@@ -2,33 +2,31 @@
 // js/model.js places the stations around the hub; their text is in stations.js, the handoffs in handoffs.js.
 const MAPS = {
   sarek: {
-    overview:
-      "Where nf-core/sarek gets its input data and resources, and where its results go next. Each line is a handoff between two pipelines.",
+    overview: "Where nf-core/sarek gets its input data and resources, and where its results go next.",
     also: ["hlatyping>epitopeprediction"],
   },
   createpanelrefs: {
     overview:
-      "Where nf-core/createpanelrefs gets its cohort of normal alignments and its reference genome, and which pipelines read the panels and models it builds. Each line is a handoff between two pipelines.",
+      "Where nf-core/createpanelrefs gets its cohort of normal alignments and its reference genome, and which pipelines read the panels and models it builds.",
   },
   bamtofastq: {
     overview:
-      "Which pipelines' alignments nf-core/bamtofastq turns back into reads, and which pipelines can start again from those reads, to realign against another genome build or with another aligner. Each line is a handoff between two pipelines.",
+      "Which pipelines' alignments nf-core/bamtofastq turns back into reads, and which pipelines can start again from those reads, to realign against another genome build or with another aligner.",
   },
   fetchngs: {
     overview:
-      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs. Each line is a handoff between two pipelines.",
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
   },
   nanoseq: {
-    overview:
-      "Where nf-core/nanoseq gets its genomes, and where its reads, alignments and counts go next. Each line is a handoff between two pipelines.",
+    overview: "Where nf-core/nanoseq gets its genomes, and where its reads, alignments and counts go next.",
   },
   references: {
     overview:
-      "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand. Each line is a handoff between two pipelines.",
+      "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
   },
   rnavar: {
     overview:
-      "Where nf-core/rnavar gets its RNA-seq reads or alignments, its reference and annotation caches, and where its variant calls can go next. Each line is a handoff between two pipelines.",
+      "Where nf-core/rnavar gets its RNA-seq reads or alignments, its reference and annotation caches, and where its variant calls can go next.",
   },
   detaxizer: {
     overview: "Where nf-core/detaxizer gets its reads, and which pipelines read the filtered reads back.",
@@ -56,11 +54,11 @@ const MAPS = {
   },
   seqinspector: {
     overview:
-      "Which pipelines hand nf-core/seqinspector reads to check, which references and databases its QC reads, and where the checked reads go next. Each line is a handoff between two pipelines.",
+      "Which pipelines hand nf-core/seqinspector reads to check, which references and databases its QC reads, and where the checked reads go next.",
   },
   demultiplex: {
     overview:
-      "Where nf-core/demultiplex gets its sequencing runs, and which pipelines start from the samplesheets it writes for them. Each line is a handoff between two pipelines.",
+      "Where nf-core/demultiplex gets its sequencing runs, and which pipelines start from the samplesheets it writes for them.",
   },
   proteinfamilies: {
     overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
