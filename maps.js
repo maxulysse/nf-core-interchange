@@ -39,6 +39,10 @@ const MAPS = {
   metatdenovo: {
     overview: "Where nf-core/metatdenovo gets its RNA reads, and which pipelines take its assembly and proteins.",
   },
+  oncoanalyser: {
+    overview:
+      "Where nf-core/oncoanalyser gets its alignments, reads and Hartwig reference data, and where its calls go next.",
+  },
   proteinfamilies: {
     overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
   },
