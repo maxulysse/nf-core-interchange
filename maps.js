@@ -1,42 +1,30 @@
-// One interchange map per hub pipeline: its overview, and the handoffs it draws besides its hub's (also).
-// js/model.js places the stations around the hub; their text is in stations.js, the handoffs in handoffs.js.
+// One interchange map per hub pipeline, sorted by id: its overview, and the handoffs it draws besides its hub's (also).
+// js/model.js places the stations around the hub; their text is in stations.js, the handoffs in handoffs/.
 const MAPS = {
-  sarek: {
-    overview:
-      "Where nf-core/sarek gets its input data and resources, and where its results go next. Each line is a handoff between two pipelines.",
-    also: ["hlatyping>epitopeprediction"],
-  },
-  createpanelrefs: {
-    overview:
-      "Where nf-core/createpanelrefs gets its cohort of normal alignments and its reference genome, and which pipelines read the panels and models it builds. Each line is a handoff between two pipelines.",
+  ampliseq: {
+    overview: "Where nf-core/ampliseq gets its amplicon reads, and where its abundance tables go.",
   },
   bamtofastq: {
     overview:
-      "Which pipelines' alignments nf-core/bamtofastq turns back into reads, and which pipelines can start again from those reads, to realign against another genome build or with another aligner. Each line is a handoff between two pipelines.",
+      "Which pipelines' alignments nf-core/bamtofastq turns back into reads, and which pipelines can start again from those reads, to realign against another genome build or with another aligner.",
   },
-  fetchngs: {
+  createpanelrefs: {
     overview:
-      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them. Each line is a handoff between two pipelines.",
-  },
-  references: {
-    overview:
-      "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand. Each line is a handoff between two pipelines.",
-  },
-  rnavar: {
-    overview:
-      "Where nf-core/rnavar gets its RNA-seq reads or alignments, its reference and annotation caches, and where its variant calls can go next. Each line is a handoff between two pipelines.",
-  },
-  detaxizer: {
-    overview: "Where nf-core/detaxizer gets its reads, and which pipelines read the filtered reads back.",
+      "Where nf-core/createpanelrefs gets its cohort of normal alignments and its reference genome, and which pipelines read the panels and models it builds.",
   },
   createtaxdb: {
     overview: "Where nf-core/createtaxdb gets its reference sequences, and which pipeline reads its databases.",
   },
-  ampliseq: {
-    overview: "Where nf-core/ampliseq gets its amplicon reads, and where its abundance tables go.",
+  demultiplex: {
+    overview:
+      "Where nf-core/demultiplex gets its sequencing runs, and which pipelines start from the samplesheets it writes for them.",
   },
-  taxprofiler: {
-    overview: "Where nf-core/taxprofiler gets its shotgun reads and databases, and where its profiles go.",
+  detaxizer: {
+    overview: "Where nf-core/detaxizer gets its reads, and which pipelines read the filtered reads back.",
+  },
+  fetchngs: {
+    overview:
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them.",
   },
   mag: {
     overview: "Where nf-core/mag gets its shotgun reads, and which pipelines take its contigs, bins and proteins.",
@@ -47,19 +35,30 @@ const MAPS = {
   metatdenovo: {
     overview: "Where nf-core/metatdenovo gets its RNA reads, and which pipelines take its assembly and proteins.",
   },
-  viralmetagenome: {
-    overview: "Where nf-core/viralmetagenome gets its reads, and which pipelines take its viral contigs.",
+  proteinfamilies: {
+    overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
+  },
+  references: {
+    overview:
+      "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
+  },
+  rnavar: {
+    overview:
+      "Where nf-core/rnavar gets its RNA-seq reads or alignments, its reference and annotation caches, and where its variant calls can go next.",
+  },
+  sarek: {
+    overview: "Where nf-core/sarek gets its input data and resources, and where its results go next.",
+    also: ["hlatyping>epitopeprediction"],
   },
   seqinspector: {
     overview:
-      "Where nf-core/seqinspector gets the runs it checks, and which references and databases its QC reads. It hands nothing on: its report decides whether the reads go on to analysis. Each line is a handoff between two pipelines.",
+      "Where nf-core/seqinspector gets the runs it checks, and which references and databases its QC reads. It hands nothing on: its report decides whether the reads go on to analysis.",
   },
-  demultiplex: {
-    overview:
-      "Where nf-core/demultiplex gets its sequencing runs, and which pipelines start from the samplesheets it writes for them. Each line is a handoff between two pipelines.",
+  taxprofiler: {
+    overview: "Where nf-core/taxprofiler gets its shotgun reads and databases, and where its profiles go.",
   },
-  proteinfamilies: {
-    overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
+  viralmetagenome: {
+    overview: "Where nf-core/viralmetagenome gets its reads, and which pipelines take its viral contigs.",
   },
 };
 for (const [id, m] of Object.entries(MAPS)) m.id = id;
