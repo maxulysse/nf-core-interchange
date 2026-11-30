@@ -208,7 +208,7 @@ const STATIONS = {
   },
   scdownstream: {
     blurb:
-      "Downstream single-cell analysis: QC, ambient RNA and doublet removal, integration, clustering and annotation.",
+      "Downstream single-cell analysis: QC, ambient RNA correction, doublet detection, integration, clustering and annotation.",
     takes:
       "Samplesheet: sample, filtered and/or unfiltered (h5ad, h5, rds or csv), plus optional per-sample QC columns",
     gives: "Integrated h5ad (rds with --tords), clusters, cell-type labels, QC report",
