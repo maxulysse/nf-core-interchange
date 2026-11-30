@@ -88,6 +88,10 @@ const MAPS = {
   viralmetagenome: {
     overview: "Where nf-core/viralmetagenome gets its reads, and which pipelines take its viral contigs.",
   },
+  viralrecon: {
+    overview:
+      "Where nf-core/viralrecon gets its reads and its viral genomes and primer sets, and where its consensus genomes go next.",
+  },
 };
 for (const [id, m] of Object.entries(MAPS)) m.id = id;
 const mapTitle = (id) => `${id[0].toUpperCase()}${id.slice(1)} Interchange`;
