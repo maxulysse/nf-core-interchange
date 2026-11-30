@@ -88,6 +88,8 @@ for (const h of HANDOFFS) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(h.checked)) fail(`handoffs.js: ${pair(h)} has no checked date`);
 }
 
+const ids = Object.keys(MAPS);
+if (ids.join() !== [...ids].sort().join()) fail("maps.js: sort the maps by id");
 Object.values(MAPS)
   .filter((M) => M.overview.includes("Each line is a handoff"))
   .forEach((M) => fail(`maps.js: ${M.id}'s overview repeats what the map card says`));
