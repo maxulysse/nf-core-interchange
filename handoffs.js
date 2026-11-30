@@ -53,11 +53,11 @@ const HANDOFFS = [
   {
     f: "AWS iGenomes",
     t: "cutandrun",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "native",
     via: "--genome, --igenomes_base; --spikein_genome (K12-MG1655 by default)",
-    note: "Gives the FASTA, GTF, gene BED and Bowtie2 index, plus the bundled blacklist for the main builds. The default spike-in normalisation also pulls the E. coli genome from iGenomes: pass --spikein_fasta and --spikein_bowtie2 to use your own.",
+    note: "Gives the FASTA, GTF, gene BED and Bowtie2 index, plus the bundled blacklist for the main builds. The default spike-in normalisation also pulls the E. coli genome from iGenomes: pass --spikein_fasta to use your own.",
   },
   {
     f: "AWS iGenomes",
@@ -551,11 +551,11 @@ const HANDOFFS = [
   {
     f: "references",
     t: "cutandrun",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "conversion",
     via: "--fasta, --gtf, --bowtie2",
-    note: "cutandrun reads no references datasheet. Pass --blacklist yourself, and --spikein_fasta and --spikein_bowtie2 unless you set --normalisation_mode to CPM, RPKM, BPM or None.",
+    note: "cutandrun reads no references datasheet. Pass --blacklist yourself. The default spike-in still comes from iGenomes (--spikein_genome K12-MG1655): pass --spikein_fasta to use your own.",
   },
   {
     f: "references",
