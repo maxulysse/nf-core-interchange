@@ -106,7 +106,7 @@ function renderMap(M, from, animate = !reduced) {
     if (!reduced) {
       const c = el("circle", { r: 4, class: `dot ${e.st}` });
       // Every ball shares one 5 s loop, so at each station the balls arrive and leave together. On a route
-      // through a station (fetchngs, seqinspector, sarek) one ball runs the first leg, then the next one the second.
+      // through a station (fetchngs, sarek) one ball runs the first leg, then the next one the second.
       const am = el("animateMotion", { dur: "5s", repeatCount: "indefinite", ...LEG[e.leg] });
       const mp = el("mpath");
       mp.setAttribute("href", "#" + e.id);
