@@ -62,6 +62,9 @@ const MAPS = {
   metatdenovo: {
     overview: "Where nf-core/metatdenovo gets its RNA reads, and which pipelines take its assembly and proteins.",
   },
+  methylseq: {
+    overview: "Where nf-core/methylseq gets its bisulfite or TAPS reads and its genome indices.",
+  },
   nanoseq: {
     overview: "Where nf-core/nanoseq gets its genomes, and where its reads, alignments and counts go next.",
   },
