@@ -150,9 +150,9 @@ code,
   stroke-width: 4px;
   stroke-linejoin: round;
 }
-/* Wider than a line's round cap and its ball, so neither shows past the bar. */
+/* As wide as a line, so its round cap and its ball end at the bar's edge. */
 .mark.end {
-  stroke-width: 10;
+  stroke-width: 8;
   stroke-linecap: round;
 }
 .stn:hover .mark,
