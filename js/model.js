@@ -101,13 +101,18 @@ function layout(M, E) {
     left = [...side.l.res, ...side.l.in, ...side.l.out.reverse()];
 
   // Offsets from the middle of a side, `step` apart; two stations sit `pair` apart. On a side column the one
-  // station with more hub lines than any other sits level with the hub, so its bundle runs straight.
+  // station with more hub lines than any other sits level with the hub, so its bundle runs straight, and the
+  // others fan out above and below it, in order.
   const place = (list, step, pair, centre = false) => {
     const m = list.length,
       w = list.map(lines),
       k = w.indexOf(Math.max(...w));
-    if (centre && m > 1 && w[k] > 1 && w.filter((n) => n === w[k]).length === 1)
-      return list.map((_, i) => (i - k) * step);
+    if (centre && m > 1 && w[k] > 1 && w.filter((n) => n === w[k]).length === 1) {
+      const rest = list.filter((_, i) => i !== k),
+        up = Math.floor(rest.length / 2),
+        order = [...rest.slice(0, up), list[k], ...rest.slice(up)];
+      return list.map((id) => (order.indexOf(id) - up) * step);
+    }
     return list.map((_, i) => (i - (m - 1) / 2) * (m === 2 ? pair : step));
   };
   // A row of up to three stays within reach of the hub's top or bottom face, so its lines arrive vertically; a row
