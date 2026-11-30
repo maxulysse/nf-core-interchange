@@ -53,11 +53,11 @@ const HANDOFFS = [
   {
     f: "AWS iGenomes",
     t: "raredisease",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
-    st: "native",
-    via: "--genome (GRCh38 by default), --igenomes_base",
-    note: "Only gives the FASTA, BWA index and mitochondrial contig name. Everything else raredisease reads, from the VEP cache and plugins to gnomAD, vcfanno resources, ploidy models and target BEDs, comes as its own parameters, and its FASTA must list chromosomes 1-22, X, Y and MT first.",
+    st: "conversion",
+    via: "iGenomes genome.fa and BWAIndex paths into --fasta and --bwa",
+    note: "raredisease 3.1.2 ignores iGenomes: --genome only sets GRCh37 or GRCh38 for VEP and CADD, so pass the files by path. The BWA index is only used with --aligner bwa (default bwamem2). Its FASTA must list chromosomes 1-22, X, Y and the mitochondrion first, and the Ensembl GRCh37 build needs --mito_name MT.",
   },
   {
     f: "AWS iGenomes",
@@ -490,10 +490,10 @@ const HANDOFFS = [
   {
     f: "raredisease",
     t: "variantbenchmarking",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
-    via: "call_snv/genome/<case_id>_snv.vcf.gz (or call_sv/genome/<case_id>_sv_merge.vcf.gz) into test_vcf, with subsample set to the sample with a truth set",
-    note: "The case VCFs hold the whole family, so subsample picks the GIAB or other benchmark sample. Use --analysis germline with --variant_type small or structural. raredisease writes no sheet for it. Not yet run.",
+    via: "call_snv/genome/<case_id>_snv.vcf.gz (or call_sv/genome/<case_id>_sv_merge.vcf.gz) into id, test_vcf, caller, with subsample set to the sample with a truth set",
+    note: "The case VCFs hold the whole family, so subsample picks the GIAB or other benchmark sample. Use --analysis germline, --variant_type small or structural, --method (happy or rtgtools; truvari or svanalyzer) and --truth_id with --truth_vcf. raredisease writes no sheet for it. Not yet run.",
   },
   {
     f: "readsimulator",
@@ -549,10 +549,10 @@ const HANDOFFS = [
   {
     f: "references",
     t: "raredisease",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "conversion",
-    via: "--fasta, --fai, --bwamem2 (or --bwa)",
+    via: "--fasta, --fai, --sequence_dictionary, --bwamem2 (or --bwa)",
     note: "raredisease reads no references datasheet, and builds the rest of its references itself or takes them as files.",
   },
   {
