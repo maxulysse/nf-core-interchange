@@ -44,11 +44,11 @@ const HANDOFFS = [
   {
     f: "AWS iGenomes",
     t: "chipseq",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "native",
-    via: "--genome, --igenomes_base",
-    note: "Gives the FASTA, GTF, gene BED and BWA, Bowtie2 and STAR indices. For the main human and mouse builds chipseq adds the MACS3 genome size and its bundled ENCODE blacklist.",
+    via: "--genome, --igenomes_base, with --read_length",
+    note: "Gives the FASTA, GTF, BWA, Bowtie2 and STAR indices, and the MACS3 genome size for --read_length. For the main human and mouse builds chipseq adds its bundled ENCODE blacklist. It builds the gene BED from the GTF.",
   },
   {
     f: "AWS iGenomes",
@@ -129,10 +129,10 @@ const HANDOFFS = [
   {
     f: "chipseq",
     t: "differentialabundance",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
     via: "<aligner>/merged_library/macs3/<peak_type>/consensus/<antibody>/*.featureCounts.txt into --matrix, with --features_id_col Geneid and no GTF",
-    note: "chipseq only runs DESeq2 for QC (PCA and clustering); differentialabundance tests the contrasts. Drop featureCounts' comment line and Chr to Length columns, and rename the BAM columns to the sample ids. One antibody per run. Not yet run.",
+    note: "chipseq only runs DESeq2 for QC (PCA and clustering); differentialabundance tests the contrasts. Drop featureCounts' comment line and Chr to Length columns, and rename the BAM columns to the sample ids. Write --input and --contrasts by hand, and pass no --genome: it sets --gtf. One antibody per run. Not yet run.",
   },
   {
     f: "createpanelrefs",
@@ -550,11 +550,11 @@ const HANDOFFS = [
   {
     f: "references",
     t: "chipseq",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "conversion",
-    via: "--fasta, --gtf, --bwa_index (or --bowtie2_index, --star_index)",
-    note: "chipseq reads no references datasheet. Pass --gene_bed, or chipseq makes one from the GTF, and --macs_gsize and --blacklist for builds it doesn't know.",
+    via: "--fasta, --gtf, --bwa_index (or --bowtie2_index), --read_length",
+    note: "chipseq reads no references datasheet, and its STAR 2.6.1d can't read references' STAR 2.7.11b index. It builds the gene BED from the GTF and the MACS3 genome size from --read_length; pass --blacklist yourself.",
   },
   {
     f: "references",

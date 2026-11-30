@@ -36,7 +36,7 @@ const STATIONS = {
     blurb:
       "ChIP-seq: QC, trimming, alignment with BWA, Bowtie2, Chromap or STAR, filtering, MACS3 peak calling, consensus peaks across samples and HOMER annotation.",
     takes:
-      "Samplesheet: sample, fastq_1, fastq_2, replicate, antibody, control, control_replicate; --genome or --fasta and --gtf",
+      "Samplesheet: sample, fastq_1, fastq_2, replicate, antibody, control, control_replicate; --genome or --fasta and --gtf, --read_length",
     gives: "Filtered BAMs, bigWigs, narrow or broad peaks, consensus peaks with featureCounts, annotations, MultiQC",
   },
   createpanelrefs: {
