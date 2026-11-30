@@ -65,6 +65,9 @@ Object.entries(STATIONS)
   .filter(([id, s]) => !s.ext && !CATALOGUE[id])
   .forEach(([id]) => fail(`stations.js: ${id} is not a resource and not in catalogue.js`));
 
+// mapModel draws one gate per map.
+if (Object.values(STATIONS).filter((s) => s.gates).length > 1) fail("stations.js: only one station can have gates");
+
 for (const h of HANDOFFS) {
   [h.f, h.t].filter((id) => !STATIONS[id]).forEach((id) => fail(`handoffs.js: ${pair(h)} names unknown station ${id}`));
   if (!ST[h.st]) fail(`handoffs.js: ${pair(h)} has unknown status ${h.st}`);
