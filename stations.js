@@ -198,7 +198,7 @@ const STATIONS = {
       "rnafusion's prebuilt GRCh38 references on the nf-core S3 bucket. rnafusion's --references_only mode builds most of them itself, but not the Arriba and FusionCatcher ones.",
     takes: "",
     gives:
-      "GENCODE FASTA and GTF, STAR and STAR-Fusion CTAT library, Arriba, FusionCatcher and fusion-report databases",
+      "GENCODE FASTA and GTF, STAR and STAR-Fusion CTAT library, Arriba, FusionCatcher and fusion-report databases, Salmon index, HGNC table",
   },
   rnaseq: {
     blurb: "Bulk RNA-seq: alignment, quantification and extensive QC.",
