@@ -75,10 +75,11 @@ Object.entries(STATIONS)
 // Each handoff sits in its target's file, sorted by source, and index.html loads every such file in name order.
 const files = scripts.filter((f) => f.startsWith("handoffs/")),
   names = files.map((f) => f.slice("handoffs/".length, -".js".length));
-if (names.join() !== [...names].sort().join()) fail("index.html: load handoffs/*.js in name order");
+if (names.join() !== [...names].sort().join())
+  fail("index.html: run bin/sync-handoffs.js to list handoffs/*.js in name order");
 fs.readdirSync("handoffs")
   .filter((f) => !files.includes(`handoffs/${f}`))
-  .forEach((f) => fail(`index.html: handoffs/${f} is not loaded`));
+  .forEach((f) => fail(`index.html: handoffs/${f} is not loaded; run bin/sync-handoffs.js`));
 HANDOFFS.forEach((h, i) => {
   const home = `handoffs/${h.t.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.js`,
     prev = HANDOFFS[i - 1];
