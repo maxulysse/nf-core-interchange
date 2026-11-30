@@ -35,19 +35,19 @@ const HANDOFFS = [
   {
     f: "atacseq",
     t: "differentialabundance",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
     via: "<aligner>/merged_library/macs2/<peak_type>/consensus/consensus_peaks.mLb.clN.featureCounts.txt into --matrix, with --features_id_col Geneid and no GTF",
-    note: "atacseq only runs DESeq2 for QC (PCA and clustering); differentialabundance tests the contrasts. Drop featureCounts' comment line and Chr to Length columns, and rename the BAM columns to the sample ids. Not yet run.",
+    note: "atacseq only runs DESeq2 for QC (PCA and clustering); differentialabundance tests the contrasts. Drop featureCounts' comment line and Chr to Length columns, and rename the BAM columns to the sample ids. Write --input and --contrasts by hand. Not yet run.",
   },
   {
     f: "AWS iGenomes",
     t: "atacseq",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "native",
     via: "--genome, --igenomes_base, with --read_length",
-    note: "Gives the FASTA, GTF, gene BED, mitochondrial contig name and BWA, Bowtie2 and STAR indices. For the main human and mouse builds atacseq adds its bundled ENCODE blacklist and picks the MACS2 genome size from --read_length.",
+    note: "Gives the FASTA, GTF, mitochondrial contig name, BWA, Bowtie2 and STAR indices, and the MACS2 genome size for --read_length. For the main human and mouse builds atacseq adds its bundled ENCODE blacklist. It builds the gene BED from the GTF.",
   },
   {
     f: "AWS iGenomes",
@@ -533,11 +533,11 @@ const HANDOFFS = [
   {
     f: "references",
     t: "atacseq",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "conversion",
-    via: "--fasta, --gtf, --bwa_index (or --bowtie2_index, --star_index)",
-    note: "atacseq reads no references datasheet. Also pass --macs_gsize, --blacklist and --mito_name, which only come with iGenomes builds atacseq knows.",
+    via: "--fasta, --gtf, --bwa_index (or --bowtie2_index), --read_length",
+    note: "atacseq reads no references datasheet, and its STAR 2.6.1d can't read references' STAR 2.7.11b index. Pass --blacklist and --mito_name yourself; atacseq computes the MACS2 genome size from --read_length.",
   },
   {
     f: "references",
