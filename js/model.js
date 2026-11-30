@@ -204,7 +204,7 @@ function viewBox(S, F) {
 }
 
 // A terminus's bar: across the ends of its lines, square to the way they come in, MARK_R past the outer ones.
-function bar(s, E) {
+function terminusBar(s, E) {
   const ends = E.filter((e) => e.f === s.id || e.t === s.id).map((e) =>
       e.t === s.id ? e.pts.slice(-2).reverse() : e.pts.slice(0, 2),
     ),
@@ -240,7 +240,7 @@ function mapModel(M) {
   };
   E.forEach((e) => (e.leg = legOf(e)));
   routeMap(HUB, S, E);
-  S.filter((s) => s.terminus && !s.hub).forEach((s) => (s.bar = bar(s, E)));
+  S.filter((s) => s.terminus && !s.hub).forEach((s) => (s.bar = terminusBar(s, E)));
   const days = E.map((e) => e.checked).sort();
   return { HUB, S, E, checked: [days[0], days.at(-1)] };
 }
