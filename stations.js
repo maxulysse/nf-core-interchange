@@ -158,8 +158,7 @@ const STATIONS = {
     blurb:
       "The model weights and sequence and structure databases each structure predictor reads, from AlphaFold, ColabFold, PDB and others, downloaded from the links in proteinfold's conf/dbs.config.",
     takes: "",
-    gives:
-      "Model parameters, UniRef, BFD, MGnify, PDB70 and PDB mmCIF, ColabFold environmental databases, Foldseek databases",
+    gives: "Model parameters, UniRef, BFD, MGnify, PDB70 and PDB mmCIF, ColabFold environmental databases",
   },
   raredisease: {
     blurb:

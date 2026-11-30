@@ -367,9 +367,9 @@ const HANDOFFS = [
   {
     f: "funcscan",
     t: "proteinfold",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
-    via: "ampcombi/<sample>/*_amp.faa into sequence, fasta, with --split_fasta",
+    via: "reports/ampcombi2/<sample>/<sample>_amp.faa into sequence, fasta, with --split_fasta",
     note: "Folds the predicted antimicrobial peptides, which funcscan's docs suggest for the cluster representatives in Ampcombi_summary_cluster_representative_seq.tsv: turn those into a FASTA to fold one per cluster. ESMFold or ColabFold suit short peptides. Not yet run.",
   },
   {
@@ -499,11 +499,11 @@ const HANDOFFS = [
   {
     f: "proteinfold databases",
     t: "proteinfold",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "native",
     via: "--db <dir>, or no --db to download what --mode needs",
-    note: "Hundreds of GB to several TB for AlphaFold2 and ColabFold: download once to a shared file system, in the layout proteinfold's usage docs describe, and pass --db. ESMFold needs only its weights.",
+    note: "About 2 TB for AlphaFold2 and AlphaFold3, 1 TB for ColabFold: download once to a shared file system, in the layout proteinfold's usage docs describe, and pass --db. ESMFold needs only its weights.",
   },
   {
     f: "raredisease",
