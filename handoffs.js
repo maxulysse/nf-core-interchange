@@ -103,6 +103,14 @@ const HANDOFFS = [
   },
   {
     f: "bamtofastq",
+    t: "seqinspector",
+    checked: "2026-11-26",
+    st: "conversion",
+    via: "reads/*_{1,2}.merged.fastq.gz into sample, fastq_1, fastq_2",
+    note: "Writes FASTQ only, so build the seqinspector sheet by hand. QCs reads recovered from a BAM or CRAM before they go to another pipeline.",
+  },
+  {
+    f: "bamtofastq",
     t: "taxprofiler",
     checked: "2026-11-25",
     st: "conversion",
@@ -469,6 +477,14 @@ const HANDOFFS = [
     st: "conversion",
     via: "alignment/*_sorted_md.bam into sample, bam, bai",
     note: "Published as BAM by default, CRAM with --save_all_mapped_as_cram. raredisease writes no sheet for it. Use one run per sex for the Gens panels (see the Gens handoff).",
+  },
+  {
+    f: "readsimulator",
+    t: "seqinspector",
+    checked: "2026-11-30",
+    st: "conversion",
+    via: "<mode>/*{1,2}.f*q.gz (art_illumina, capsim_illumina, insilicoseq or wgsim) into sample, fastq_1, fastq_2",
+    note: "Checks the simulated reads look like a real run before benchmarking with them. readsimulator's samplesheet/*.csv columns are not documented, so build the sheet by hand. Not yet run.",
   },
   {
     f: "reference sequences",

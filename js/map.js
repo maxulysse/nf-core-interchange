@@ -100,7 +100,7 @@ function renderMap(M, from, animate = !reduced) {
     e.id = "e" + i;
     e.node = el("path", { id: e.id, d: e.d, class: `line ${e.line} ${e.st}` });
     const hit = el("path", { d: e.d, class: "hit" });
-    hit.append(el("title", {}, `${e.handoff.f} to ${e.t}: ${ST[e.st].label}`));
+    hit.append(el("title", {}, `${e.f} to ${e.t}: ${ST[e.st].label}`));
     hit.addEventListener("click", () => selectEdge(e));
     gL.append(e.node, hit);
     if (!reduced) {
@@ -139,7 +139,7 @@ function renderMap(M, from, animate = !reduced) {
     releases.forEach(([s, name, ver]) => ver.setAttribute("x", nameMid(s, name.getComputedTextLength())));
   S.forEach((s) => {
     s.node = el("g", {
-      class: ["stn", s.hub && "hub", s.tag].filter(Boolean).join(" "),
+      class: ["stn", s.hub && "hub"].filter(Boolean).join(" "),
       role: "button",
       "aria-label": s.id,
     });
@@ -177,7 +177,7 @@ function renderMap(M, from, animate = !reduced) {
       outs = E.filter((e) => e.f === s.id);
     highlight([s.node, ...[...ins, ...outs].flatMap((e) => [e.node, byId[e.f].node, byId[e.t].node])]);
     s.node.classList.add("sel");
-    card.innerHTML = `<div class="kicker">${s.ext ? "Resource" : `Pipeline · ${esc(release(s))}${s.tag ? ` (${s.tag})` : ""}`}</div>
+    card.innerHTML = `<div class="kicker">${s.ext ? "Resource" : `Pipeline · ${esc(release(s))}`}</div>
     <h2>${s.id}</h2><p>${s.blurb}</p>
     <dl>${s.takes ? `<dt>Takes</dt><dd>${s.takes}</dd>` : ""}<dt>Gives</dt><dd>${s.gives}</dd>
     ${ins.length ? `<dt>From</dt><dd>${[...new Set(ins.map((e) => e.f))].join(", ")}</dd>` : ""}
@@ -203,9 +203,8 @@ function renderMap(M, from, animate = !reduced) {
   function selectEdge(e) {
     highlight([e.node, byId[e.f].node, byId[e.t].node]);
     card.innerHTML = `<div class="kicker">Handoff · ${LN[e.line]}</div>
-    <h2>${e.handoff.f} → ${e.t}</h2><div>${pill(e.st)}</div>
+    <h2>${e.f} → ${e.t}</h2><div>${pill(e.st)}</div>
     <dl><dt>Through</dt><dd class="mono">${esc(e.via)}</dd><dt>Note</dt><dd>${e.note}</dd>
-    ${e.f !== e.handoff.f ? `<dt>Gate</dt><dd>${e.f} checks the reads first and decides whether this goes ahead.</dd>` : ""}
     ${e.src ? `<dt>Source</dt><dd>${SOURCES[e.src]}</dd>` : ""}</dl>`;
   }
   function reset() {

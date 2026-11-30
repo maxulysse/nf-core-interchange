@@ -128,9 +128,6 @@ code,
 .stn {
   cursor: pointer;
 }
-.stn.optional .mark {
-  stroke-dasharray: 5 4;
-}
 .mark {
   fill: var(--surface);
   stroke: var(--fg);
