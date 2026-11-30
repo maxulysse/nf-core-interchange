@@ -18,7 +18,6 @@ const fail = (msg) => {
   bad = 1;
 };
 const pair = (h) => `${h.f}>${h.t}`;
-const markBox = (s, r = s.hub ? HEX_R : MARK_R) => corners(s.x - r, s.y - r, 2 * r, 2 * r);
 // Whether two outlines, both rectangles, overlap: no side of either keeps them apart.
 const overlap = (p, q) =>
   [p, q].every((o) =>
@@ -29,26 +28,31 @@ const overlap = (p, q) =>
       return Math.min(...a) < Math.max(...b) && Math.min(...b) < Math.max(...a);
     }),
   );
-// The outlines a line covers, drawn 8 wide (.line in style.css): one per step between the points of its path, whose
-// curves stay inside the steps through their control points.
+// The outline a step from one point to the next covers, drawn 8 wide (.line and .mark.end in style.css).
 const LINE_HALF = 4;
+const stripBox = ([x0, y0], [x1, y1]) => {
+  const l = Math.hypot(x1 - x0, y1 - y0),
+    [nx, ny] = [((y0 - y1) / l) * LINE_HALF, ((x1 - x0) / l) * LINE_HALF];
+  return [
+    [x0 + nx, y0 + ny],
+    [x1 + nx, y1 + ny],
+    [x1 - nx, y1 - ny],
+    [x0 - nx, y0 - ny],
+  ];
+};
+// The outlines a line covers: one per step between the points of its path, whose curves stay inside the steps
+// through their control points.
 const lineBoxes = (d) => {
   const p = [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map((m) => [+m[1], +m[2]]);
   return p
     .slice(1)
     .map((b, i) => [p[i], b])
     .filter(([[x0, y0], [x1, y1]]) => x0 !== x1 || y0 !== y1)
-    .map(([[x0, y0], [x1, y1]]) => {
-      const l = Math.hypot(x1 - x0, y1 - y0),
-        [nx, ny] = [((y0 - y1) / l) * LINE_HALF, ((x1 - x0) / l) * LINE_HALF];
-      return [
-        [x0 + nx, y0 + ny],
-        [x1 + nx, y1 + ny],
-        [x1 - nx, y1 - ny],
-        [x0 - nx, y0 - ny],
-      ];
-    });
+    .map(([a, b]) => stripBox(a, b));
 };
+// The outline a station's mark covers: the hub's hexagon or a station's circle as a square, or a terminus's bar.
+const markBox = (s, r = s.hub ? HEX_R : MARK_R) =>
+  s.bar ? stripBox(...s.bar) : corners(s.x - r, s.y - r, 2 * r, 2 * r);
 
 // Every catalogue pipeline sits in the tree, and the tree names only catalogue pipelines.
 const leaves = new Set();
