@@ -1,0 +1,42 @@
+HANDOFFS.push(
+  {
+    f: "bamtofastq",
+    t: "raredisease",
+    checked: "2026-11-25",
+    st: "conversion",
+    via: "reads/*_{1,2}.merged.fastq.gz into sample, lane, fastq_1, fastq_2",
+    note: "The pedigree columns (sex, phenotype, case_id, parents) come from you. Paired-end only: raredisease takes no single-end Illumina data.",
+  },
+  {
+    f: "bamtofastq",
+    t: "rnaseq",
+    checked: "2026-11-25",
+    st: "conversion",
+    via: "reads/*_{1,2}.merged.fastq.gz into sample, fastq_1, fastq_2, strandedness",
+    note: "Set strandedness to auto and rnaseq infers it.",
+  },
+  {
+    f: "bamtofastq",
+    t: "sarek",
+    checked: "2026-11-25",
+    st: "conversion",
+    via: "reads/*_{1,2}.merged.fastq.gz into patient, sample, lane, fastq_1, fastq_2",
+    note: "Writes FASTQ only. Build the sarek sheet by hand: one row per pair, lane set by you. Sarek can also take BAM/CRAM directly with --step mapping.",
+  },
+  {
+    f: "bamtofastq",
+    t: "seqinspector",
+    checked: "2026-11-26",
+    st: "conversion",
+    via: "reads/*_{1,2}.merged.fastq.gz into sample, fastq_1, fastq_2",
+    note: "Writes FASTQ only, so build the seqinspector sheet by hand. QCs reads recovered from a BAM or CRAM before they go to another pipeline.",
+  },
+  {
+    f: "bamtofastq",
+    t: "taxprofiler",
+    checked: "2026-11-25",
+    st: "conversion",
+    via: "reads/*_{1,2}.merged.fastq.gz into sample, run_accession, instrument_platform, fastq_1, fastq_2",
+    note: "To profile what else is in a human BAM or CRAM. Turn on --perform_shortread_hostremoval so the human reads are removed again before classification.",
+  },
+);

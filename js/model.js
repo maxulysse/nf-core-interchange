@@ -216,7 +216,7 @@ function terminusBar(s, E) {
 }
 
 // What a map draws, without the DOM: its stations with their text from stations.js, and the handoffs from
-// handoffs.js that it draws, each coloured and routed. renderMap draws it and bin/check.js checks it.
+// handoffs/ that it draws, each coloured and routed. renderMap draws it and bin/check.js checks it.
 function mapModel(M) {
   const also = new Set(M.also);
   const pair = (h) => `${h.f}>${h.t}`;

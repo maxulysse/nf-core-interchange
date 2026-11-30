@@ -5,8 +5,11 @@ const vm = require("vm");
 
 // Load the scripts in index.html order, up to the drawing code: data, plus mapModel, which needs no DOM.
 const scripts = [...fs.readFileSync("index.html", "utf8").matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-for (const f of scripts.slice(0, scripts.indexOf("js/map.js")))
+const from = new Map(); // the file each handoff comes from
+for (const f of scripts.slice(0, scripts.indexOf("js/map.js"))) {
   vm.runInThisContext(fs.readFileSync(f, "utf8"), { filename: f });
+  if (f.startsWith("handoffs/")) vm.runInThisContext("HANDOFFS").forEach((h) => from.has(h) || from.set(h, f));
+}
 const { TREE, CATALOGUE, MAPS, STATIONS, HANDOFFS, SOURCES, ST, mapModel, labelBox, corners, HEX_R, MARK_R } =
   vm.runInThisContext(
     "({ TREE, CATALOGUE, MAPS, STATIONS, HANDOFFS, SOURCES, ST, mapModel, labelBox, corners, HEX_R, MARK_R })",
@@ -69,11 +72,27 @@ Object.entries(STATIONS)
   .filter(([id, s]) => !s.ext && !CATALOGUE[id])
   .forEach(([id]) => fail(`stations.js: ${id} is not a resource and not in catalogue.js`));
 
+// Each handoff sits in its source's file, sorted by target, and index.html loads every such file in name order.
+const files = scripts.filter((f) => f.startsWith("handoffs/")),
+  names = files.map((f) => f.slice("handoffs/".length, -".js".length));
+if (names.join() !== [...names].sort().join()) fail("index.html: load handoffs/*.js in name order");
+fs.readdirSync("handoffs")
+  .filter((f) => !files.includes(`handoffs/${f}`))
+  .forEach((f) => fail(`index.html: handoffs/${f} is not loaded`));
+HANDOFFS.forEach((h, i) => {
+  const home = `handoffs/${h.f.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.js`,
+    prev = HANDOFFS[i - 1];
+  if (from.get(h) !== home) fail(`${from.get(h)}: ${pair(h)} belongs in ${home}`);
+  if (prev && from.get(prev) === home && prev.t.toLowerCase() > h.t.toLowerCase())
+    fail(`${home}: sort ${pair(h)} before ${pair(prev)}`);
+});
 for (const h of HANDOFFS) {
-  [h.f, h.t].filter((id) => !STATIONS[id]).forEach((id) => fail(`handoffs.js: ${pair(h)} names unknown station ${id}`));
-  if (!ST[h.st]) fail(`handoffs.js: ${pair(h)} has unknown status ${h.st}`);
-  if (h.src && !SOURCES[h.src]) fail(`handoffs.js: ${pair(h)} has unknown src ${h.src}`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(h.checked)) fail(`handoffs.js: ${pair(h)} has no checked date`);
+  [h.f, h.t]
+    .filter((id) => !STATIONS[id])
+    .forEach((id) => fail(`${from.get(h)}: ${pair(h)} names unknown station ${id}`));
+  if (!ST[h.st]) fail(`${from.get(h)}: ${pair(h)} has unknown status ${h.st}`);
+  if (h.src && !SOURCES[h.src]) fail(`${from.get(h)}: ${pair(h)} has unknown src ${h.src}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(h.checked)) fail(`${from.get(h)}: ${pair(h)} has no checked date`);
 }
 
 // Every map names known handoffs, keeps its stations apart, and draws each handoff with a route and a colour.
@@ -113,6 +132,6 @@ for (const M of Object.values(MAPS)) {
 Object.keys(STATIONS)
   .filter((id) => !placed.has(id))
   .forEach((id) => fail(`stations.js: ${id} is on no map`));
-HANDOFFS.filter((h) => !drawn.has(h)).forEach((h) => fail(`handoffs.js: ${pair(h)} is on no map`));
+HANDOFFS.filter((h) => !drawn.has(h)).forEach((h) => fail(`${from.get(h)}: ${pair(h)} is on no map`));
 
 process.exit(bad);
