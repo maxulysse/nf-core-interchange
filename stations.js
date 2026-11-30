@@ -251,7 +251,7 @@ const STATIONS = {
   },
   viralrecon: {
     blurb:
-      "Viral genomes from Illumina or Nanopore reads, amplicon or shotgun: QC, alignment, intrahost and low-frequency variant calling, consensus genomes, de novo assembly, and Pangolin and Nextclade lineages for SARS-CoV-2.",
+      "Viral genomes from Illumina amplicon or shotgun reads, or Nanopore ARTIC amplicons: QC, alignment, intrahost and low-frequency variant calling, consensus genomes, de novo assembly (Illumina only), and Pangolin and Nextclade lineages for SARS-CoV-2.",
     takes:
       "Samplesheet: sample, fastq_1, fastq_2 (or barcode for Nanopore); --platform, --protocol, --genome or --fasta and --gff, --primer_set",
     gives: "Variant VCFs and a long table, consensus FASTA, assemblies, lineages and clades, MultiQC",
@@ -263,6 +263,6 @@ const STATIONS = {
       "The genomes config viralrecon loads from nf-core/configs: viral references with their annotation and amplicon primer sets, updated apart from the pipeline.",
     takes: "",
     gives:
-      "Reference FASTA and GFF, primer BEDs, Nextclade datasets and Freyja database names, for SARS-CoV-2, mpox and other viruses",
+      "Reference FASTA and GFF for SARS-CoV-2, mpox, HIV-1, CCHFV and enterovirus; SARS-CoV-2 primer BEDs; Nextclade datasets and Freyja database names",
   },
 };

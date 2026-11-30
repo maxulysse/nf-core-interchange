@@ -844,18 +844,18 @@ const HANDOFFS = [
   {
     f: "viralrecon",
     t: "phyloplace",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
-    via: "variants/<caller>/consensus/<consensus_caller>/*.consensus.fa (or artic_minion consensus FASTA), together, into queryseqfile",
+    via: "variants/<caller>/consensus/<consensus_caller>/*.consensus.fa (or artic_minion/*.consensus.fasta), together, into queryseqfile",
     note: "For placing consensus genomes on your own reference alignment and tree, beyond the Pangolin and Nextclade calls viralrecon makes for SARS-CoV-2. You supply refseqfile, refphylogeny and model. Not yet run.",
   },
   {
     f: "viralrecon genomes",
     t: "viralrecon",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     res: true,
     st: "native",
     via: "--genome MN908947.3 with --primer_set and --primer_set_version",
-    note: "viralrecon loads this config from nf-core/configs at run time: reference FASTA, GFF and the ARTIC and other primer BEDs for the genomes it lists. Pass --fasta, --gff and --primer_bed for any other virus.",
+    note: "viralrecon loads this config from nf-core/configs at run time: reference FASTA and GFF for the genomes it lists, and ARTIC, NEB VarSkip and ATOPlex primer BEDs for SARS-CoV-2 (MN908947.3) only. Pass --fasta, --gff and --primer_bed for any other virus or primer set.",
   },
 ];
