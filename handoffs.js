@@ -482,18 +482,18 @@ const HANDOFFS = [
   {
     f: "nanoseq",
     t: "differentialabundance",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
-    via: "bambu/counts_gene.txt (or stringtie2/counts_gene.txt) into --matrix, with --input, --contrasts and --gtf",
-    note: "nanoseq already runs DESeq2 and DEXSeq; differentialabundance adds limma, gene set enrichment and a report. bambu's table goes in as is once its columns match the sample ids; featureCounts' needs its comment line and annotation columns cut. Use bambu/extended_annotations.gtf for --gtf. Not yet run.",
+    via: "bambu/counts_gene.txt (or stringtie2/featureCounts/counts_gene.txt) into --matrix, with --input, --contrasts and --gtf",
+    note: "nanoseq already runs DESeq2 and DEXSeq; differentialabundance adds limma, gene set enrichment and a report. bambu's table goes in once renamed to .tsv, since --matrix rejects .txt, and its columns match the sample ids; featureCounts' needs its comment line and annotation columns cut. Use bambu/extended_annotations.gtf for --gtf. Not yet run.",
   },
   {
     f: "nanoseq",
     t: "longraredisease",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
     via: "minimap2/<SAMPLE>.sorted.bam into file_path, with --input_type bam (it finds the .bai beside it)",
-    note: "For --protocol DNA runs aligned to the same GRCh38 FASTA as longraredisease's --fasta_file. longraredisease then skips alignment and NanoPlot. nanoseq's BAMs carry no modified-base tags, so leave --skip_methylation on.",
+    note: "For --protocol DNA runs aligned to the same GRCh38 FASTA as longraredisease's --fasta_file. longraredisease then skips alignment. nanoseq's BAMs carry no modified-base tags, so leave --methyl off.",
   },
   {
     f: "nanoseq",
