@@ -5,8 +5,11 @@ const vm = require("vm");
 
 // Load the scripts in index.html order, up to the drawing code: data, plus mapModel, which needs no DOM.
 const scripts = [...fs.readFileSync("index.html", "utf8").matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-for (const f of scripts.slice(0, scripts.indexOf("js/map.js")))
+const from = new Map(); // the file each handoff comes from
+for (const f of scripts.slice(0, scripts.indexOf("js/map.js"))) {
   vm.runInThisContext(fs.readFileSync(f, "utf8"), { filename: f });
+  if (f.startsWith("handoffs/")) vm.runInThisContext("HANDOFFS").forEach((h) => from.has(h) || from.set(h, f));
+}
 const { TREE, CATALOGUE, MAPS, STATIONS, HANDOFFS, SOURCES, ST, mapModel, labelBox, corners, HEX_R, MARK_R } =
   vm.runInThisContext(
     "({ TREE, CATALOGUE, MAPS, STATIONS, HANDOFFS, SOURCES, ST, mapModel, labelBox, corners, HEX_R, MARK_R })",
@@ -69,27 +72,35 @@ Object.entries(STATIONS)
   .filter(([id, s]) => !s.ext && !CATALOGUE[id])
   .forEach(([id]) => fail(`stations.js: ${id} is not a resource and not in catalogue.js`));
 
-// Handoffs are sorted by source, then target. tried and sheet are only ever false, and the card says so, not the note.
-const lower = (h) => [h.f.toLowerCase(), h.t.toLowerCase()];
-HANDOFFS.slice(1).forEach((h, i) => {
-  const [pf, pt] = lower(HANDOFFS[i]),
-    [f, t] = lower(h);
-  if (pf > f || (pf === f && pt > t)) fail(`handoffs.js: sort ${pair(h)} before ${pair(HANDOFFS[i])}`);
+// Each handoff sits in its target's file, sorted by source, and index.html loads every such file in name order.
+const files = scripts.filter((f) => f.startsWith("handoffs/")),
+  names = files.map((f) => f.slice("handoffs/".length, -".js".length));
+if (names.join() !== [...names].sort().join()) fail("index.html: load handoffs/*.js in name order");
+fs.readdirSync("handoffs")
+  .filter((f) => !files.includes(`handoffs/${f}`))
+  .forEach((f) => fail(`index.html: handoffs/${f} is not loaded`));
+HANDOFFS.forEach((h, i) => {
+  const home = `handoffs/${h.t.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.js`,
+    prev = HANDOFFS[i - 1];
+  if (from.get(h) !== home) fail(`${from.get(h)}: ${pair(h)} belongs in ${home}`);
+  if (prev && from.get(prev) === from.get(h) && prev.f.toLowerCase() > h.f.toLowerCase())
+    fail(`${from.get(h)}: sort ${pair(h)} before ${pair(prev)}`);
 });
 for (const h of HANDOFFS) {
-  ["tried", "sheet"]
-    .filter((k) => k in h && h[k] !== false)
-    .forEach((k) => fail(`handoffs.js: ${pair(h)} sets ${k}, which is only ever false`));
+  // shortcut: catches the prose untried and nosheet replaced; drop once no open PR still writes it.
   if (/Not yet run\.|writes no sheet/.test(h.note))
-    fail(`handoffs.js: ${pair(h)} says in its note what tried or sheet say`);
-  [h.f, h.t].filter((id) => !STATIONS[id]).forEach((id) => fail(`handoffs.js: ${pair(h)} names unknown station ${id}`));
-  if (!ST[h.st]) fail(`handoffs.js: ${pair(h)} has unknown status ${h.st}`);
-  if (h.src && !SOURCES[h.src]) fail(`handoffs.js: ${pair(h)} has unknown src ${h.src}`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(h.checked)) fail(`handoffs.js: ${pair(h)} has no checked date`);
+    fail(`${from.get(h)}: ${pair(h)} says in its note what a flag says`);
+  [h.f, h.t]
+    .filter((id) => !STATIONS[id])
+    .forEach((id) => fail(`${from.get(h)}: ${pair(h)} names unknown station ${id}`));
+  if (!ST[h.st]) fail(`${from.get(h)}: ${pair(h)} has unknown status ${h.st}`);
+  if (h.src && !SOURCES[h.src]) fail(`${from.get(h)}: ${pair(h)} has unknown src ${h.src}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(h.checked)) fail(`${from.get(h)}: ${pair(h)} has no checked date`);
 }
 
 const ids = Object.keys(MAPS);
 if (ids.join() !== [...ids].sort().join()) fail("maps.js: sort the maps by id");
+// shortcut: catches the sentence the map card now adds; drop once no open PR still writes it.
 Object.values(MAPS)
   .filter((M) => M.overview.includes("Each line is a handoff"))
   .forEach((M) => fail(`maps.js: ${M.id}'s overview repeats what the map card says`));
@@ -131,6 +142,6 @@ for (const M of Object.values(MAPS)) {
 Object.keys(STATIONS)
   .filter((id) => !placed.has(id))
   .forEach((id) => fail(`stations.js: ${id} is on no map`));
-HANDOFFS.filter((h) => !drawn.has(h)).forEach((h) => fail(`handoffs.js: ${pair(h)} is on no map`));
+HANDOFFS.filter((h) => !drawn.has(h)).forEach((h) => fail(`${from.get(h)}: ${pair(h)} is on no map`));
 
 process.exit(bad);

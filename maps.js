@@ -1,5 +1,5 @@
 // One interchange map per hub pipeline, sorted by id: its overview, and the handoffs it draws besides its hub's (also).
-// js/model.js places the stations around the hub; their text is in stations.js, the handoffs in handoffs.js.
+// js/model.js places the stations around the hub; their text is in stations.js, the handoffs in handoffs/.
 const MAPS = {
   ampliseq: {
     overview: "Where nf-core/ampliseq gets its amplicon reads, and where its abundance tables go.",

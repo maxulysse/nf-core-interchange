@@ -12,11 +12,9 @@ new ResizeObserver(() => {
 const LN = { reads: "Input data", res: "Resources", out: "Results out" };
 // Map and catalogue text that is not markup: escape it before it goes into HTML. Notes and overviews are markup.
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-// A handoff's note, then what its sheet and tried flags say.
+// A handoff's note, then what its nosheet and untried flags say.
 const noteOf = (e) =>
-  [e.note, e.sheet === false && `${e.f} writes no sheet for it.`, e.tried === false && "Not yet run."]
-    .filter(Boolean)
-    .join(" ");
+  [e.note, e.nosheet && `${e.f} writes no sheet for it.`, e.untried && "Not yet run."].filter(Boolean).join(" ");
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a = {}, txt) => {
   const e = document.createElementNS(NS, n);
