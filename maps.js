@@ -18,6 +18,9 @@ const MAPS = {
   createtaxdb: {
     overview: "Where nf-core/createtaxdb gets its reference sequences, and which pipeline reads its databases.",
   },
+  cutandrun: {
+    overview: "Where nf-core/cutandrun gets its genome and its spike-in genome.",
+  },
   demultiplex: {
     overview:
       "Where nf-core/demultiplex gets its sequencing runs, and which pipelines start from the samplesheets it writes for them.",
