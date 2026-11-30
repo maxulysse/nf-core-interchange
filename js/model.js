@@ -203,6 +203,18 @@ function viewBox(S, F) {
   return [x0, y0, x1 - x0, y1 - y0];
 }
 
+// A terminus's bar: across the ends of its lines, square to the way they come in, MARK_R past the outer ones.
+function bar(s, E) {
+  const ends = E.filter((e) => e.f === s.id || e.t === s.id).map((e) =>
+      e.t === s.id ? e.pts.slice(-2).reverse() : e.pts.slice(0, 2),
+    ),
+    [[x, y], [px, py]] = ends[0],
+    l = Math.hypot(x - px, y - py),
+    [nx, ny] = [(py - y) / l, (x - px) / l],
+    across = ends.map(([[ex, ey]]) => (ex - s.x) * nx + (ey - s.y) * ny);
+  return [Math.min(...across) - MARK_R, Math.max(...across) + MARK_R].map((d) => [s.x + nx * d, s.y + ny * d]);
+}
+
 // What a map draws, without the DOM: its stations with their text from stations.js, and the handoffs from
 // handoffs.js that it draws, each coloured and routed. renderMap draws it and bin/check.js checks it.
 function mapModel(M) {
@@ -228,6 +240,7 @@ function mapModel(M) {
   };
   E.forEach((e) => (e.leg = legOf(e)));
   routeMap(HUB, S, E);
+  S.filter((s) => s.terminus && !s.hub).forEach((s) => (s.bar = bar(s, E)));
   const days = E.map((e) => e.checked).sort();
   return { HUB, S, E, checked: [days[0], days.at(-1)] };
 }
