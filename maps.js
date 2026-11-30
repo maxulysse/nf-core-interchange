@@ -4,6 +4,9 @@ const MAPS = {
   ampliseq: {
     overview: "Where nf-core/ampliseq gets its amplicon reads, and where its abundance tables go.",
   },
+  atacseq: {
+    overview: "Where nf-core/atacseq gets its reads and its reference, and where its consensus peak counts go next.",
+  },
   bamtofastq: {
     overview:
       "Which pipelines' alignments nf-core/bamtofastq turns back into reads, and which pipelines can start again from those reads, to realign against another genome build or with another aligner.",
@@ -30,6 +33,10 @@ const MAPS = {
   },
   eager: {
     overview: "Where nf-core/eager gets its reference and screening databases, and where its unmapped reads go next.",
+  },
+  fetchngs: {
+    overview:
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
   },
   fetchngs: {
     overview:
