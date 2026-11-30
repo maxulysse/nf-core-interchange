@@ -53,3 +53,12 @@ HANDOFFS.push({
   note: "Carries run_accession and instrument_platform from ENA, and adds an empty fasta column.",
   src: "sig",
 });
+HANDOFFS.push({
+  f: "nanoseq",
+  t: "taxprofiler",
+  checked: "2026-11-27",
+  st: "conversion",
+  nosheet: true,
+  via: "qcat/fastq/<barcode>.fastq.gz (or nanolyse/<SAMPLE>.fastq.gz) into fastq_1, instrument_platform OXFORD_NANOPORE",
+  note: "Only useful when nanoseq demultiplexed the run (--input_path) or cleaned it with --run_nanolyse: otherwise give taxprofiler the original FASTQ.",
+});

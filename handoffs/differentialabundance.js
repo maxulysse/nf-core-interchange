@@ -36,6 +36,15 @@ HANDOFFS.push({
   src: "sig",
 });
 HANDOFFS.push({
+  f: "nanoseq",
+  t: "differentialabundance",
+  checked: "2026-11-30",
+  st: "conversion",
+  untried: true,
+  via: "bambu/counts_gene.txt (or stringtie2/featureCounts/counts_gene.txt) into --matrix, with --input, --contrasts and --gtf",
+  note: "nanoseq already runs DESeq2 and DEXSeq; differentialabundance adds limma, gene set enrichment and a report. bambu's table goes in once renamed to .tsv, since --matrix rejects .txt, and its columns match the sample ids; featureCounts' needs its comment line and annotation columns cut. Use bambu/extended_annotations.gtf for --gtf.",
+});
+HANDOFFS.push({
   f: "rnaseq",
   t: "differentialabundance",
   checked: "2026-11-27",
