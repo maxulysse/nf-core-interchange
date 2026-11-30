@@ -1,6 +1,6 @@
 // Every station drawn on a map: what it is, what it takes and what it gives. Releases come from catalogue.js;
-// url is only for resources; a pipeline station links to nf-co.re/<id>. intercepts lists read sources whose
-// handoffs to a hub run through this station instead, when it hands that hub the same reads.
+// url is only for resources; a pipeline station links to nf-co.re/<id>. terminus marks a station that hands nothing
+// on: its lines end in a bar across them, not a circle.
 const STATIONS = {
   "ENA / SRA": {
     ext: true,
@@ -158,6 +158,12 @@ const STATIONS = {
       "Samplesheet: sample, lane, fastq_1, fastq_2 (or spring_1, spring_2, or bam, bai), sex, phenotype, paternal_id, maternal_id, case_id",
     gives: "Aligned BAM/CRAM, ranked SNV, SV and CNV VCFs, Gens files",
   },
+  readsimulator: {
+    blurb:
+      "Simulates paired-end reads for testing and benchmarking: amplicon (ART), target capture (CapSim), metagenome (InSilicoSeq) or whole genome (wgsim).",
+    takes: "Samplesheet: sample, seed; one of --amplicon, --target_capture, --metagenome, --wholegenome",
+    gives: "FASTQ in art_illumina/, capsim_illumina/, capsim_pacbio/, insilicoseq/ or wgsim/; samplesheet/*.csv",
+  },
   "reference sequences": {
     ext: true,
     url: "https://www.ncbi.nlm.nih.gov/datasets/",
@@ -228,9 +234,9 @@ const STATIONS = {
     gives: "Run folder (or tar.gz), SampleSheet.csv",
   },
   seqinspector: {
-    intercepts: ["fetchngs", "demultiplex"],
+    terminus: true,
     blurb:
-      "QC of sequencing runs and FASTQ, with MultiQC reports per run and per group. Bundles: illumina, ont, fastq, bam, minimal.",
+      "QC gate for reads before analysis, wherever they come from (demultiplex, fetchngs, bamtofastq, readsimulator): reports on each sequencing run and its FASTQ, per run and per group, so you decide whether to go on. It hands nothing on, and 1.1.2 only stops itself on a lint failure (--continue_with_lint_fail false). Bundles: illumina, ont, fastq, bam, minimal.",
     takes: "Samplesheet: sample, fastq_1, fastq_2, rundir, tags",
     gives: "MultiQC QC report",
   },
