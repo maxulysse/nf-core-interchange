@@ -216,13 +216,17 @@ function terminusBar(s, E) {
 }
 
 // What a map draws, without the DOM: its stations with their text from stations.js, and the handoffs from
-// handoffs.js that it draws, each coloured and routed. renderMap draws it and bin/check.js checks it.
+// handoffs/ that it draws, each coloured and routed. renderMap draws it and bin/check.js checks it.
 function mapModel(M) {
   const also = new Set(M.also);
   const pair = (h) => `${h.f}>${h.t}`;
   const drawn = (h) => h.f === M.id || h.t === M.id || also.has(pair(h));
-  // Copies, so rendering twice never stacks state on the shared data.
-  const E = HANDOFFS.filter(drawn).map((h) => ({ ...h, handoff: h }));
+  // Copies, so rendering twice never stacks state on the shared data, sorted by source then target, so the layout
+  // does not depend on how handoffs/ splits them.
+  const key = (h) => `${h.f}\0${h.t}`.toLowerCase();
+  const E = HANDOFFS.filter(drawn)
+    .map((h) => ({ ...h, handoff: h }))
+    .sort((a, b) => (key(a) < key(b) ? -1 : 1));
   const HUB = { id: M.id, ...STATIONS[M.id], ...CENTRE, hub: true };
   const S = [HUB, ...Object.entries(layout(M, E)).map(([id, at]) => ({ id, ...STATIONS[id], ...at }))];
   // Colour by direction: into the hub is input (or a resource), out of it is results. A handoff between two
