@@ -8,6 +8,9 @@ const MAPS = {
     overview:
       "Which pipelines' alignments nf-core/bamtofastq turns back into reads, and which pipelines can start again from those reads, to realign against another genome build or with another aligner.",
   },
+  chipseq: {
+    overview: "Where nf-core/chipseq gets its reference, and where its consensus peak counts go next.",
+  },
   createpanelrefs: {
     overview:
       "Where nf-core/createpanelrefs gets its cohort of normal alignments and its reference genome, and which pipelines read the panels and models it builds.",
