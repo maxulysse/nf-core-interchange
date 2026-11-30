@@ -105,8 +105,8 @@ function renderMap(M, from, animate = !reduced) {
     gL.append(e.node, hit);
     if (!reduced) {
       const c = el("circle", { r: 4, class: `dot ${e.st}` });
-      // Every ball shares one 5 s loop, so at each station the balls arrive and leave together. On a route
-      // through a station (fetchngs, seqinspector, sarek) one ball runs the first leg, then the next one the second.
+      // Every ball shares one 5 s loop, so at each station the balls arrive and leave together. On a route through
+      // a station (sarek, hlatyping, epitopeprediction) one ball runs the first leg, then the next one the second.
       const am = el("animateMotion", { dur: "5s", repeatCount: "indefinite", ...LEG[e.leg] });
       const mp = el("mpath");
       mp.setAttribute("href", "#" + e.id);
@@ -132,14 +132,16 @@ function renderMap(M, from, animate = !reduced) {
       ? el("polygon", { points: hexPoints(s.x, s.y, HEX_R) })
       : s.ext
         ? el("rect", { x: s.x - 9, y: s.y - 9, width: 18, height: 18, class: "mark" })
-        : el("circle", { cx: s.x, cy: s.y, r: MARK_R, class: "mark" });
+        : s.bar
+          ? el("line", { x1: s.bar[0][0], y1: s.bar[0][1], x2: s.bar[1][0], y2: s.bar[1][1], class: "mark end" })
+          : el("circle", { cx: s.x, cy: s.y, r: MARK_R, class: "mark" });
   // A release sits centred under its name, which only the browser can measure: again once the fonts have loaded.
   const releases = [];
   const centre = () =>
     releases.forEach(([s, name, ver]) => ver.setAttribute("x", nameMid(s, name.getComputedTextLength())));
   S.forEach((s) => {
     s.node = el("g", {
-      class: ["stn", s.hub && "hub", s.tag].filter(Boolean).join(" "),
+      class: ["stn", s.hub && "hub"].filter(Boolean).join(" "),
       role: "button",
       "aria-label": s.id,
     });
@@ -177,7 +179,7 @@ function renderMap(M, from, animate = !reduced) {
       outs = E.filter((e) => e.f === s.id);
     highlight([s.node, ...[...ins, ...outs].flatMap((e) => [e.node, byId[e.f].node, byId[e.t].node])]);
     s.node.classList.add("sel");
-    card.innerHTML = `<div class="kicker">${s.ext ? "Resource" : `Pipeline · ${esc(release(s))}${s.tag ? ` (${s.tag})` : ""}`}</div>
+    card.innerHTML = `<div class="kicker">${s.ext ? "Resource" : `Pipeline · ${esc(release(s))}`}</div>
     <h2>${s.id}</h2><p>${s.blurb}</p>
     <dl>${s.takes ? `<dt>Takes</dt><dd>${s.takes}</dd>` : ""}<dt>Gives</dt><dd>${s.gives}</dd>
     ${ins.length ? `<dt>From</dt><dd>${[...new Set(ins.map((e) => e.f))].join(", ")}</dd>` : ""}
