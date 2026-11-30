@@ -128,9 +128,6 @@ code,
 .stn {
   cursor: pointer;
 }
-.stn.optional .mark {
-  stroke-dasharray: 5 4;
-}
 .mark {
   fill: var(--surface);
   stroke: var(--fg);
@@ -152,6 +149,11 @@ code,
   stroke: var(--surface);
   stroke-width: 4px;
   stroke-linejoin: round;
+}
+/* As wide as a line, so its round cap and its ball end at the bar's edge. */
+.mark.end {
+  stroke-width: 8;
+  stroke-linecap: round;
 }
 .stn:hover .mark,
 .stn:focus-visible .mark,
