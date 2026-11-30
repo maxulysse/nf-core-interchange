@@ -62,6 +62,9 @@ const MAPS = {
   proteinfamilies: {
     overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
   },
+  proteinfold: {
+    overview: "Which pipelines give nf-core/proteinfold the proteins it folds, and where it gets its model databases.",
+  },
   raredisease: {
     overview: "Where nf-core/raredisease gets its reads, genome and panels, and where its calls go next.",
   },
