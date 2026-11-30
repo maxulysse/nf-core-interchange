@@ -27,6 +27,12 @@ repos:
       - id: ruff-format
   - repo: local
     hooks:
+      - id: sync-handoffs
+        name: list handoffs/*.js in index.html
+        entry: node bin/sync-handoffs.js
+        language: system
+        files: ^(handoffs/|index\.html$)
+        pass_filenames: false
       - id: check-site
         name: check the tree, stations, handoffs and maps
         entry: node bin/check.js
