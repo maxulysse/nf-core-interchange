@@ -12,6 +12,9 @@ new ResizeObserver(() => {
 const LN = { reads: "Input data", res: "Resources", out: "Results out" };
 // Map and catalogue text that is not markup: escape it before it goes into HTML. Notes and overviews are markup.
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// A handoff's note, then what its nosheet and untried flags say.
+const noteOf = (e) =>
+  [e.note, e.nosheet && `${e.f} writes no sheet for it.`, e.untried && "Not yet run."].filter(Boolean).join(" ");
 const NS = "http://www.w3.org/2000/svg";
 const el = (n, a = {}, txt) => {
   const e = document.createElementNS(NS, n);
@@ -206,13 +209,13 @@ function renderMap(M, from, animate = !reduced) {
     highlight([e.node, byId[e.f].node, byId[e.t].node]);
     card.innerHTML = `<div class="kicker">Handoff · ${LN[e.line]}</div>
     <h2>${e.f} → ${e.t}</h2><div>${pill(e.st)}</div>
-    <dl><dt>Through</dt><dd class="mono">${esc(e.via)}</dd><dt>Note</dt><dd>${e.note}</dd>
+    <dl><dt>Through</dt><dd class="mono">${esc(e.via)}</dd><dt>Note</dt><dd>${noteOf(e)}</dd>
     ${e.src ? `<dt>Source</dt><dd>${SOURCES[e.src]}</dd>` : ""}</dl>`;
   }
   function reset() {
     highlight([]);
     card.innerHTML = `<div class="kicker">Overview</div><h2>${S.length - 1} stations around ${HUB.id}, ${E.length} handoffs</h2>
-    <p>${M.overview}</p>
+    <p>${M.overview} Each line is a handoff between two pipelines.</p>
     ${Object.entries(ST)
       .map(([k, v]) => `<p><strong>${v.label}: ${E.filter((e) => e.st === k).length}</strong>, ${v.note}.</p>`)
       .join("")}
@@ -259,7 +262,7 @@ function renderMap(M, from, animate = !reduced) {
     .replaceChildren(
       ...E.map((e) =>
         row(
-          `<td>${e.f}</td><td>${e.t}</td><td>${pill(e.st)}</td><td class="mono">${esc(e.via)}</td><td>${e.note}</td>`,
+          `<td>${e.f}</td><td>${e.t}</td><td>${pill(e.st)}</td><td class="mono">${esc(e.via)}</td><td>${noteOf(e)}</td>`,
           () => selectEdge(e),
         ),
       ),
