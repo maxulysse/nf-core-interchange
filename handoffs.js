@@ -80,10 +80,10 @@ const HANDOFFS = [
   {
     f: "bacass",
     t: "funcscan",
-    checked: "2026-11-27",
+    checked: "2026-11-30",
     st: "conversion",
-    via: "annotation/prokka/<ID>/<ID>.fna, .faa, .gbk and .gff into sample, fasta, protein, gbk, gff",
-    note: "With protein and gbk given, funcscan skips its own annotation and screens Prokka's genes. With bakta or dfast, or no annotation, pass only the assembly FASTA and funcscan annotates it. bacass writes no sheet for it. Not yet run.",
+    via: "annotation/prokka/<ID>-<type>-<assembler>/<same>.fna, .faa, .gbk and .gff into sample, fasta, protein, gbk, gff",
+    note: "With protein and gbk given, funcscan skips its own annotation and screens Prokka's genes. Bakta's .fna, .faa, .gbff and .gff3 work the same way. With dfast, liftoff or no annotation, pass only the assembly FASTA and funcscan annotates it. Pick one assembler's output per sample, and with a gff set gff_type to prodigal, or funcscan skips dbCAN's CGC step. bacass writes no sheet for it. Not yet run.",
   },
   {
     f: "bamtofastq",
