@@ -36,6 +36,9 @@ const MAPS = {
     overview:
       "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them.",
   },
+  funcscan: {
+    overview: "Which pipelines give nf-core/funcscan the contigs and annotations it screens.",
+  },
   mag: {
     overview: "Where nf-core/mag gets its shotgun reads, and which pipelines take its contigs, bins and proteins.",
   },
