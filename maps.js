@@ -4,6 +4,9 @@ const MAPS = {
   ampliseq: {
     overview: "Where nf-core/ampliseq gets its amplicon reads, and where its abundance tables go.",
   },
+  atacseq: {
+    overview: "Where nf-core/atacseq gets its reads and its reference, and where its consensus peak counts go next.",
+  },
   bamtofastq: {
     overview:
       "Which pipelines' alignments nf-core/bamtofastq turns back into reads, and which pipelines can start again from those reads, to realign against another genome build or with another aligner.",
@@ -41,6 +44,10 @@ const MAPS = {
   },
   fetchngs: {
     overview:
+      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
+  },
+  fetchngs: {
+    overview:
       "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them.",
   },
   funcscan: {
@@ -58,6 +65,9 @@ const MAPS = {
   methylseq: {
     overview: "Where nf-core/methylseq gets its bisulfite or TAPS reads and its genome indices.",
   },
+  nanoseq: {
+    overview: "Where nf-core/nanoseq gets its genomes, and where its reads, alignments and counts go next.",
+  },
   oncoanalyser: {
     overview:
       "Where nf-core/oncoanalyser gets its alignments, reads and Hartwig reference data, and where its calls go next.",
@@ -65,12 +75,18 @@ const MAPS = {
   proteinfamilies: {
     overview: "Which pipelines give nf-core/proteinfamilies its proteins, and which read the samplesheets it writes.",
   },
+  proteinfold: {
+    overview: "Which pipelines give nf-core/proteinfold the proteins it folds, and where it gets its model databases.",
+  },
   raredisease: {
     overview: "Where nf-core/raredisease gets its reads, genome and panels, and where its calls go next.",
   },
   references: {
     overview:
       "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
+  },
+  rnafusion: {
+    overview: "Where nf-core/rnafusion gets its RNA reads and its fusion references.",
   },
   rnaseq: {
     overview:
