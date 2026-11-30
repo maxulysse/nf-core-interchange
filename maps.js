@@ -50,6 +50,10 @@ const MAPS = {
     overview:
       "Where nf-core/references gets its genomes, and which pipelines can read the indices it builds. No released pipeline reads its datasheet yet, so every pipeline handoff passes files by hand.",
   },
+  rnaseq: {
+    overview:
+      "Where nf-core/rnaseq gets its reads and its reference, and where its alignments and gene counts go next: variant calling, differential abundance, or back to reads.",
+  },
   rnavar: {
     overview:
       "Where nf-core/rnavar gets its RNA-seq reads or alignments, its reference and annotation caches, and where its variant calls can go next.",
@@ -57,6 +61,9 @@ const MAPS = {
   sarek: {
     overview: "Where nf-core/sarek gets its input data and resources, and where its results go next.",
     also: ["hlatyping>epitopeprediction"],
+  },
+  scrnaseq: {
+    overview: "Where nf-core/scrnaseq gets its reference, and where its count matrices go next.",
   },
   seqinspector: {
     overview:

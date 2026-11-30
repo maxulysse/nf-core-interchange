@@ -18,6 +18,14 @@ HANDOFFS.push({
   src: "sig",
 });
 HANDOFFS.push({
+  f: "rnaseq",
+  t: "differentialabundance",
+  checked: "2026-11-27",
+  st: "native",
+  via: "star_salmon/salmon.merged.gene_counts.tsv into --matrix, salmon.merged.gene_lengths.tsv into --feature_length_matrix, the same GTF into --gtf",
+  note: "The documented route into differentialabundance: raw counts only with the gene lengths beside them, else gene_counts_length_scaled.tsv. Add the condition columns to rnaseq's samplesheet for --input and write --contrasts. Avoid the iGenomes GRCh38 GTF, which keys genes by symbol.",
+});
+HANDOFFS.push({
   f: "taxprofiler",
   t: "differentialabundance",
   checked: "2026-11-26",
