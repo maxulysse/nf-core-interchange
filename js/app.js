@@ -149,7 +149,7 @@ function resetPave() {
     <h2>${level === TREE ? `${plural(all.length, "pipeline")}, ${plural(maps, "map")}` : label(level)}</h2>
     ${
       level === TREE
-        ? `<p>Groups follow the field or the data you start from, then split by what you want to do with it. Open a group to go one level down, until you reach a pipeline and its interchange map.</p>`
+        ? `<p>Groups follow the field or the data you start from, then split by what you want to do with it. Open a group to go one level down, until you reach a pipeline and its interchange map. A pipeline may sit in several groups: each of its tiles opens the same page.</p>`
         : `<p>${plural(all.length, "pipeline")}${groups ? ` in ${plural(groups, "sub-group")}` : ""}, ${maps} with a map.</p>`
     }
     <p style="color:var(--muted)">Filled tiles open a pipeline map. Outlined tiles open another honeycomb. Dashed tiles have no map yet, faint ones are still in development.</p>
