@@ -99,6 +99,17 @@ for (const h of HANDOFFS) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(h.checked)) fail(`${from.get(h)}: ${pair(h)} has no checked date`);
 }
 
+// Keys are read from the source too: a repeated key collapses in the object, the last one winning.
+for (const [f, obj] of [
+  ["maps.js", MAPS],
+  ["stations.js", STATIONS],
+]) {
+  const keys = [...fs.readFileSync(f, "utf8").matchAll(/^  ("[^"]+"|\w+)(?=: )/gm)].map((m) =>
+    m[1].replaceAll('"', ""),
+  );
+  new Set(keys.filter((k, i) => keys.indexOf(k) !== i)).forEach((k) => fail(`${f}: ${k} is listed twice`));
+  if (new Set(keys).size !== Object.keys(obj).length) fail(`${f}: bin/check.js cannot read every key`);
+}
 const ids = Object.keys(MAPS);
 if (ids.join() !== [...ids].sort().join()) fail("maps.js: sort the maps by id");
 // shortcut: catches the sentence the map card now adds; drop once no open PR still writes it.

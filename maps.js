@@ -36,18 +36,6 @@ const MAPS = {
   },
   fetchngs: {
     overview:
-      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
-  },
-  fetchngs: {
-    overview:
-      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
-  },
-  fetchngs: {
-    overview:
-      "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines start from the samplesheet it writes. With --nf_core_pipeline it adds the columns a pipeline needs.",
-  },
-  fetchngs: {
-    overview:
       "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them.",
   },
   funcscan: {
@@ -105,10 +93,6 @@ const MAPS = {
   },
   scrnaseq: {
     overview: "Where nf-core/scrnaseq gets its reference, and where its count matrices go next.",
-  },
-  seqinspector: {
-    overview:
-      "Where nf-core/seqinspector gets the runs it checks, and which references and databases its QC reads. It hands nothing on: its report decides whether the reads go on to analysis.",
   },
   seqinspector: {
     overview:
