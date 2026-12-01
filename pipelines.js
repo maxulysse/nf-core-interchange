@@ -128,7 +128,7 @@ const TREE = {
         {
           id: "rna-dynamics",
           label: "RNA dynamics & modifications",
-          children: ["nascent", "cageseq", "slamseq", "riboseq", "clipseq", "dartseq", "rnastructurome"],
+          children: ["nascent", "cageseq", "slamseq", "riboseq", "clipseq", "dartseq", "stampseq", "rnastructurome"],
         },
         { id: "small-rna", label: "Small RNA", children: ["smrnaseq", "evexplorer"] },
       ],
