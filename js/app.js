@@ -204,7 +204,8 @@ const vPave = document.getElementById("v-pave"),
   vMap = document.getElementById("v-map");
 let last = null;
 function route() {
-  const n = NODES[location.hash.slice(1)] ?? TREE,
+  const id = location.hash.slice(1),
+    n = Object.hasOwn(NODES, id) ? NODES[id] : TREE,
     from = forward ? null : last;
   forward = false;
   last = n.id;
