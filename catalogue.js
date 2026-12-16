@@ -500,7 +500,7 @@ const CATALOGUE = {
 },
 "sangerseq": {
 "desc": "Prototype tool for the bulk analysis and visualisation of Sanger sequencing data",
-"rel": "v3"
+"rel": null
 },
 "sarek": {
 "desc": "Analysis pipeline to detect germline or somatic variants (pre-processing, variant calling and annotation) from WGS / targeted sequencing",

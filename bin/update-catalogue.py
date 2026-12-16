@@ -12,8 +12,8 @@ import json
 import pathlib
 import sys
 
-# Released, but still shown as in development.
-DEV = {"references"}
+# Released, but still shown as in development. sangerseq has only prereleases, which pipelines.json does not flag.
+DEV = {"references", "sangerseq"}
 
 src = json.loads(pathlib.Path(sys.argv[1]).read_text())["remote_workflows"]
 out = {}

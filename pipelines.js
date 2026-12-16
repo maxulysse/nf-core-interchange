@@ -69,6 +69,7 @@ const TREE = {
             "genomicrelatedness",
             "variantcatalogue",
             "gwas",
+            "popgenetics",
             "rarevariantburden",
             "radseq",
             "omicsgenetraitassociation",
@@ -84,7 +85,7 @@ const TREE = {
         {
           id: "annotation",
           label: "Annotation & QC",
-          children: ["genomeannotation", "genomeqc", "isoseq", "ncrnannotator", "proteinannotator"],
+          children: ["genomeannotation", "genomeqc", "isoseq", "ncrnannotator", "proteinannotator", "sangerseq"],
         },
         {
           id: "evolution",
@@ -160,7 +161,11 @@ const TREE = {
           children: ["scrnaseq", "scnanoseq", "marsseq", "scdownstream", "hadge", "pixelator"],
         },
         { id: "spatial", label: "Spatial", children: ["spatialaxe", "spatialvi", "panoramaseq", "sopa", "molkart"] },
-        { id: "imaging", label: "Imaging", children: ["mcmicro", "imcyto", "lsmquant", "cellpainting"] },
+        {
+          id: "imaging",
+          label: "Imaging",
+          children: ["mcmicro", "imcyto", "lsmquant", "cellpainting", "histopathology"],
+        },
       ],
     },
     {
