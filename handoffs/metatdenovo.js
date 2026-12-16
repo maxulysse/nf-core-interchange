@@ -10,9 +10,9 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "fetchngs",
   t: "metatdenovo",
-  checked: "2026-11-26",
+  checked: "2026-12-16",
   st: "native",
-  via: "--nf_core_pipeline metatdenovo: samplesheet/samplesheet.csv into --input",
+  via: "--nf_core_pipeline metatdenovo: ngs/samplesheet/samplesheet.csv into --input",
   note: "Needs no extra columns.",
   src: "sig",
 });

@@ -10,9 +10,9 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "fetchngs",
   t: "ampliseq",
-  checked: "2026-11-26",
+  checked: "2026-12-16",
   st: "native",
-  via: "--nf_core_pipeline ampliseq: samplesheet/samplesheet.csv into --input",
+  via: "--nf_core_pipeline ampliseq: ngs/samplesheet/samplesheet.csv into --input",
   note: "Adds an empty run column; fill it when the samples come from several sequencing runs.",
   src: "sig",
 });

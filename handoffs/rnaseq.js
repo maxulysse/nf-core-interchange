@@ -26,9 +26,9 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "fetchngs",
   t: "rnaseq",
-  checked: "2026-11-25",
+  checked: "2026-12-16",
   st: "native",
-  via: "--nf_core_pipeline rnaseq: samplesheet/samplesheet.csv into --input",
+  via: "--nf_core_pipeline rnaseq: ngs/samplesheet/samplesheet.csv into --input",
   note: "Adds strandedness, auto unless --nf_core_rnaseq_strandedness says otherwise.",
 });
 HANDOFFS.push({

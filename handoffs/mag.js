@@ -10,9 +10,9 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "fetchngs",
   t: "mag",
-  checked: "2026-11-26",
-  st: "conversion",
-  via: "--nf_core_pipeline mag, then rename fastq_1, fastq_2 to short_reads_1, short_reads_2 and fill group",
-  note: 'fetchngs 1.13.0 still writes fastq_1 and fastq_2, while mag 5.5.0 reads short_reads_1 and short_reads_2. It sets short_reads_platform but leaves group, which mag requires, empty (nf-core/fetchngs#401). <a href="https://github.com/vagkaratzas/meta-omics-sig/blob/main/scripts/converters/fetchngs_to_reads_samplesheet.py" target="_blank" rel="noopener">fetchngs_to_reads_samplesheet.py</a> --target mag does the conversion.',
-  src: "sig",
+  checked: "2026-12-16",
+  st: "native",
+  untried: true,
+  via: "--nf_core_pipeline mag: ngs/samplesheet/samplesheet.csv into --input",
+  note: "fetchngs 2.0.0 writes the columns mag 5.x reads, with the study accession as group, so a co-assembly pools the whole study: edit group to split it. Nanopore and PacBio runs go into long_reads; for PacBio, fill long_reads_platform with PACBIO_HIFI or PACBIO_CLR, which ENA doesn't record.",
 });

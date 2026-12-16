@@ -35,11 +35,11 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "fetchngs",
   t: "seqinspector",
-  checked: "2026-11-28",
+  checked: "2026-12-16",
   st: "native",
   untried: true,
-  via: "samplesheet/samplesheet.csv into --input",
-  note: "The QC gate before analysis. No --nf_core_pipeline needed: seqinspector needs only sample and fastq_1 (fastq_2 optional), which every fetchngs sheet starts with, and ignores the metadata columns.",
+  via: "ngs/samplesheet/samplesheet.csv into --input",
+  note: "The QC gate before analysis. No --nf_core_pipeline needed: seqinspector needs only sample and fastq_1 (fastq_2 optional), which the default fetchngs sheet starts with, and ignores the metadata columns.",
 });
 HANDOFFS.push({
   f: "readsimulator",
