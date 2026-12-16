@@ -91,6 +91,9 @@ for (const h of HANDOFFS) {
   // shortcut: catches the prose untried and nosheet replaced; drop once no open PR still writes it.
   if (/Not yet run\.|writes no sheet/.test(h.note))
     fail(`${from.get(h)}: ${pair(h)} says in its note what a flag says`);
+  // Notes are inserted as HTML, for their links: the browser drops any other <...>.
+  for (const [tag] of (h.note ?? "").matchAll(/<(?!a |\/a>)[^>]*>?/g))
+    fail(`${from.get(h)}: ${pair(h)} has ${tag} in its note; write < and > as &lt; and &gt;`);
   [h.f, h.t]
     .filter((id) => !STATIONS[id])
     .forEach((id) => fail(`${from.get(h)}: ${pair(h)} names unknown station ${id}`));

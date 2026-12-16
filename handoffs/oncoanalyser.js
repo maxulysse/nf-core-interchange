@@ -13,7 +13,7 @@ HANDOFFS.push({
   res: true,
   st: "native",
   via: "--genome GRCh38_hmf (or GRCh37_hmf); --mode prepare_reference --ref_data_types to stage it once",
-  note: "The Hartwig genome, its indices and the WiGiTS resource files, downloaded per run by default. Stage them once with prepare_reference and point a config at <outdir>/reference_data/3.0.0. A custom genome works, but Hartwig's is strongly recommended.",
+  note: "The Hartwig genome, its indices and the WiGiTS resource files, downloaded per run by default. Stage them once with prepare_reference and point a config at &lt;outdir&gt;/reference_data/3.0.0. A custom genome works, but Hartwig's is strongly recommended.",
 });
 HANDOFFS.push({
   f: "sarek",
