@@ -183,8 +183,8 @@ function renderMap(M, from, animate = !reduced) {
     highlight([s.node, ...[...ins, ...outs].flatMap((e) => [e.node, byId[e.f].node, byId[e.t].node])]);
     s.node.classList.add("sel");
     card.innerHTML = `<div class="kicker">${s.ext ? "Resource" : `Pipeline · ${esc(release(s))}`}</div>
-    <h2>${s.id}</h2><p>${s.blurb}</p>
-    <dl>${s.takes ? `<dt>Takes</dt><dd>${s.takes}</dd>` : ""}<dt>Gives</dt><dd>${s.gives}</dd>
+    <h2>${s.id}</h2><p>${esc(s.blurb)}</p>
+    <dl>${s.takes ? `<dt>Takes</dt><dd>${esc(s.takes)}</dd>` : ""}<dt>Gives</dt><dd>${esc(s.gives)}</dd>
     ${ins.length ? `<dt>From</dt><dd>${[...new Set(ins.map((e) => e.f))].join(", ")}</dd>` : ""}
     ${outs.length ? `<dt>To</dt><dd>${[...new Set(outs.map((e) => e.t))].join(", ")}</dd>` : ""}
     <dt>Link</dt><dd>${link(s)}</dd></dl>
@@ -215,7 +215,7 @@ function renderMap(M, from, animate = !reduced) {
   function reset() {
     highlight([]);
     card.innerHTML = `<div class="kicker">Overview</div><h2>${S.length - 1} stations around ${HUB.id}, ${E.length} handoffs</h2>
-    <p>${M.overview} Each line is a handoff between two pipelines.</p>
+    <p>${esc(M.overview)} Each line is a handoff between two pipelines.</p>
     ${Object.entries(ST)
       .map(([k, v]) => `<p><strong>${v.label}: ${E.filter((e) => e.st === k).length}</strong>, ${v.note}.</p>`)
       .join("")}
@@ -252,7 +252,7 @@ function renderMap(M, from, animate = !reduced) {
     .replaceChildren(
       ...S.map((s) =>
         row(
-          `<td><strong>${s.id}</strong></td><td class="mono">${esc(release(s))}</td><td>${s.takes}</td><td>${s.gives}</td>`,
+          `<td><strong>${s.id}</strong></td><td class="mono">${esc(release(s))}</td><td>${esc(s.takes)}</td><td>${esc(s.gives)}</td>`,
           () => selectStation(s),
         ),
       ),
