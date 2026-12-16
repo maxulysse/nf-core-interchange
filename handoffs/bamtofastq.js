@@ -10,7 +10,7 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "raredisease",
   t: "bamtofastq",
-  checked: "2026-11-25",
+  checked: "2026-12-16",
   st: "conversion",
   nosheet: true,
   via: "alignment/*_sorted_md.bam into sample_id, mapped, index, file_type",

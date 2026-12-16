@@ -1,7 +1,7 @@
 HANDOFFS.push({
   f: "mag",
   t: "phyloplace",
-  checked: "2026-11-26",
+  checked: "2026-12-16",
   st: "conversion",
   untried: true,
   via: "contig FASTA into queryseqfile",
@@ -11,7 +11,7 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "viralmetagenome",
   t: "phyloplace",
-  checked: "2026-11-26",
+  checked: "2026-12-16",
   st: "conversion",
   via: "contigs into queryseqfile",
   note: "Each row also needs refseqfile, refphylogeny and model. No pipeline here makes them, and they depend on the clade.",
@@ -20,7 +20,7 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "viralrecon",
   t: "phyloplace",
-  checked: "2026-11-30",
+  checked: "2026-12-16",
   st: "conversion",
   untried: true,
   via: "variants/<caller>/consensus/<consensus_caller>/*.consensus.fa (or artic_minion/*.consensus.fasta), together, into queryseqfile",

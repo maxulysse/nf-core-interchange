@@ -115,7 +115,7 @@ const STATIONS = {
   },
   "Hartwig reference data": {
     ext: true,
-    url: "https://nf-co.re/oncoanalyser/3.0.0/docs/usage/#reference-data",
+    url: "https://nf-co.re/oncoanalyser/3.0.1/docs/usage/#reference-data",
     blurb:
       "Hartwig Medical Foundation's GRCh37 and GRCh38 genomes with their indices, and the WiGiTS resource files that oncoanalyser's tools read.",
     takes: "",
@@ -268,7 +268,7 @@ const STATIONS = {
   },
   "rnafusion references": {
     ext: true,
-    url: "https://nf-co.re/rnafusion/4.2.0/docs/usage/#download-and-build-references",
+    url: "https://nf-co.re/rnafusion/4.2.1/docs/usage/#download-and-build-references",
     blurb:
       "rnafusion's prebuilt GRCh38 references on the nf-core S3 bucket. rnafusion's --references_only mode builds most of them itself, but not the Arriba and FusionCatcher ones.",
     takes: "",
