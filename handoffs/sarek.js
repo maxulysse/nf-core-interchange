@@ -42,6 +42,15 @@ HANDOFFS.push({
   note: "Writes lane but leaves patient empty, which sarek requires. Add sex and status too for tumour and normal samples.",
 });
 HANDOFFS.push({
+  f: "fastquorum",
+  t: "sarek",
+  checked: "2026-12-16",
+  st: "conversion",
+  nosheet: true,
+  via: "consensus_filtering/filtered/<sample>/*.cons.filtered.bam{,.bai} (--mode ht: filtering/align_consensus_bam/<sample>/*.mapped.bam{,.bai}) into patient, sample, status, bam, bai, with --step variant_calling",
+  note: 'sarek\'s docs send duplex UMIs, and UMIs in extra FASTQ files, to fastquorum. Align both to the same genome. Name fastquorum samples &lt;patient&gt;_&lt;sample&gt;, the SM tag Mutect2 looks for. Mutect2\'s strand_bias and orientation filters drop real variants, as fgbio writes every consensus read as F1R2 (<a href="https://github.com/nf-core/fastquorum/issues/155" target="_blank" rel="noopener">nf-core/fastquorum#155</a>).',
+});
+HANDOFFS.push({
   f: "fetchngs",
   t: "sarek",
   checked: "2026-11-25",

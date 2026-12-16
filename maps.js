@@ -34,6 +34,10 @@ const MAPS = {
   eager: {
     overview: "Where nf-core/eager gets its reference and screening databases, and where its unmapped reads go next.",
   },
+  fastquorum: {
+    overview:
+      "Where nf-core/fastquorum gets its UMI reads and its genome, and which pipeline calls variants on its consensus reads.",
+  },
   fetchngs: {
     overview:
       "Where nf-core/fetchngs downloads public sequencing data from, and which pipelines it writes a samplesheet for with --nf_core_pipeline, and seqinspector, the QC gate that checks the reads before them.",

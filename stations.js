@@ -95,6 +95,12 @@ const STATIONS = {
     takes: "Samplesheet: sample, alleles, mhc_class, filename (raw somatic VCF), germline_vcf, tumor_sample",
     gives: "Ranked neoepitope predictions",
   },
+  fastquorum: {
+    blurb:
+      "Turns reads with UMIs into consensus reads, following the fgbio best practices: groups reads by UMI, calls single-strand or duplex consensus (--duplex_seq, on by default), filters and realigns it. --mode ht trades flexibility for speed.",
+    takes: "Samplesheet: sample, library_id, lane, flowcell, fastq_1 to fastq_4, read_structure, umi_file; FASTA",
+    gives: "Aligned, filtered consensus BAMs, UMI family sizes, duplex metrics, MultiQC report",
+  },
   fetchngs: {
     blurb:
       "Downloads FASTQ files and metadata for public SRA, ENA, DDBJ and GEO ids, and writes a samplesheet. --nf_core_pipeline shapes it for one of 8 pipelines.",
