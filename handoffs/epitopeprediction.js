@@ -9,7 +9,7 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "oncoanalyser",
   t: "epitopeprediction",
-  checked: "2026-11-30",
+  checked: "2026-12-16",
   st: "conversion",
   untried: true,
   via: "<group_id>/sage/somatic/<tumor>.sage.somatic.vcf.gz into filename, LILAC alleles from <group_id>/lilac/<tumor>.lilac.tsv into alleles, <group_id>/purple/<tumor>.purple.germline.vcf.gz into germline_vcf",

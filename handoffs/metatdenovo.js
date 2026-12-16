@@ -1,7 +1,7 @@
 HANDOFFS.push({
   f: "detaxizer",
   t: "metatdenovo",
-  checked: "2026-11-26",
+  checked: "2026-12-16",
   st: "conversion",
   via: "filtered FASTQ into sample, fastq_1, fastq_2",
   note: '--generate_pipeline_samplesheets has no metatdenovo option. <a href="https://github.com/vagkaratzas/meta-omics-sig/blob/main/scripts/converters/detaxizer_to_reads_samplesheet.py" target="_blank" rel="noopener">detaxizer_to_reads_samplesheet.py</a> builds the sheet. Both mates are filtered with the same read list, so pairs stay in sync.',

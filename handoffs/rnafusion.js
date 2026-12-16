@@ -1,7 +1,7 @@
 HANDOFFS.push({
   f: "bamtofastq",
   t: "rnafusion",
-  checked: "2026-11-30",
+  checked: "2026-12-16",
   st: "conversion",
   via: "reads/*_{1,2}.merged.fastq.gz into sample, fastq_1, fastq_2, strandedness",
   note: "For RNA BAMs from any aligner. rnafusion also reads STAR BAMs directly, but STAR-Fusion needs the matching chimeric junctions file, which rnaseq doesn't make.",
@@ -9,7 +9,7 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "rnafusion references",
   t: "rnafusion",
-  checked: "2026-11-30",
+  checked: "2026-12-16",
   res: true,
   st: "native",
   via: "--genomes_base <path>, after syncing s3://ngi-igenomes/nf-core/pipelines/rnafusion/references/",

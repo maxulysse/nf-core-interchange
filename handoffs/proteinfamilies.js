@@ -10,7 +10,7 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "metatdenovo",
   t: "proteinfamilies",
-  checked: "2026-11-26",
+  checked: "2026-12-16",
   st: "conversion",
   via: "--orf_caller prodigal: prodigal/<assembly>.prodigal.faa.gz into sample, fasta",
   note: 'One row, as metatdenovo makes one co-assembly. <a href="https://github.com/vagkaratzas/meta-omics-sig/blob/main/scripts/converters/metatdenovo_to_proteinfamilies.py" target="_blank" rel="noopener">metatdenovo_to_proteinfamilies.py</a> writes it; ran in the SIG benchmark.',

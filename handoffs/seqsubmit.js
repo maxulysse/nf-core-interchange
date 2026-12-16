@@ -10,7 +10,7 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "metatdenovo",
   t: "seqsubmit",
-  checked: "2026-11-26",
+  checked: "2026-12-16",
   st: "conversion",
   via: "--mode metagenomic_assemblies: megahit/megahit_assembly.contigs.fa.gz into id, fasta, run_accession, assembler, assembler_version",
   note: "seqsubmit 1.0.0 registers every assembly as a primary metagenome, so a metatranscriptome gets the wrong ENA type. It takes one run_accession per row, not a co-assembly of several runs.",
