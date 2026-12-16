@@ -47,9 +47,9 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "fetchngs",
   t: "taxprofiler",
-  checked: "2026-11-26",
+  checked: "2026-12-16",
   st: "native",
-  via: "--nf_core_pipeline taxprofiler: samplesheet/samplesheet.csv into --input",
+  via: "--nf_core_pipeline taxprofiler: ngs/samplesheet/samplesheet.csv into --input",
   note: "Carries run_accession and instrument_platform from ENA, and adds an empty fasta column.",
   src: "sig",
 });

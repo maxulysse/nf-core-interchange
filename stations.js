@@ -103,10 +103,10 @@ const STATIONS = {
   },
   fetchngs: {
     blurb:
-      "Downloads FASTQ files and metadata for public SRA, ENA, DDBJ and GEO ids, and writes a samplesheet. --nf_core_pipeline shapes it for one of 8 pipelines.",
+      "Downloads FASTQ files and metadata for public SRA, ENA, DDBJ and GEO ids, and writes a samplesheet. --nf_core_pipeline shapes it for one of 10 pipelines.",
     takes: "A file of SRA, ENA, DDBJ or GEO ids, one per line",
     gives:
-      "FASTQ, samplesheet/samplesheet.csv (sample, fastq_1, fastq_2, pipeline columns, ENA metadata), id_mappings.csv",
+      "FASTQ, ngs/samplesheet/samplesheet.csv (sample, fastq_1, fastq_2, pipeline columns, ENA metadata), id_mappings.csv",
   },
   funcscan: {
     blurb: "Screens contigs for antimicrobial peptides, resistance genes and biosynthetic gene clusters.",
@@ -164,9 +164,10 @@ const STATIONS = {
     gives: "One assembly, ORFs and proteins, counts per sample",
   },
   methylseq: {
-    blurb: "Bisulfite and TAPS methylation analysis with Bismark, bwa-meth and MethylDackel, or BWA-MEM and rastair.",
+    blurb:
+      "Bisulfite, EM-seq, TAPS and Illumina 5-Base methylation analysis with Bismark, bwa-meth, bwa-mem3 or BWA-MEM, calling with Bismark, MethylDackel or rastair.",
     takes:
-      "Samplesheet: sample, fastq_1, fastq_2, genome; --fasta, --fasta_index, --bismark_index, --bwameth_index, --bwamem_index",
+      "Samplesheet: sample, fastq_1, fastq_2, genome; --fasta, --fasta_index, --bismark_index, --bwameth_index, --bwamem_index, --bwamem3_index",
     gives: "Aligned BAMs, methylation calls, QC",
   },
   nanoseq: {

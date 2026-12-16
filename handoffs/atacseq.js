@@ -18,9 +18,9 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "fetchngs",
   t: "atacseq",
-  checked: "2026-11-25",
+  checked: "2026-12-16",
   st: "native",
-  via: "--nf_core_pipeline atacseq: samplesheet/samplesheet.csv into --input",
+  via: "--nf_core_pipeline atacseq: ngs/samplesheet/samplesheet.csv into --input",
   note: "Sets replicate to 1 on every row: number the real replicates, and add controls, by hand.",
 });
 HANDOFFS.push({

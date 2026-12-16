@@ -53,7 +53,7 @@ HANDOFFS.push({
 HANDOFFS.push({
   f: "fetchngs",
   t: "sarek",
-  checked: "2026-11-25",
+  checked: "2026-12-16",
   st: "conversion",
   via: "--nf_core_pipeline sarek, then add a lane column",
   note: 'fetchngs sets patient to the sample accession but writes no lane, and sarek 3.12.0 stops on a FASTQ row without one ("Missing or unknown field"). Paired-end runs only: sarek takes no single-end FASTQ.',
